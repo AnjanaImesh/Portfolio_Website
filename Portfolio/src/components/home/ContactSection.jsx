@@ -4,14 +4,16 @@ import React, { useState, useRef } from 'react'
 import emailjs from '@emailjs/browser'
 import { personal, socials } from '../../data/portfolioData.js'
 
-const SERVICE_ID = 'service_h4apch1'
-const TEMPLATE_ID = 'template_6072hts'
-const PUBLIC_KEY = 'vS4-fXR-yhzGRdmyW'
+const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_h4apch1'
+const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'template_6072hts'
+const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'TkJYlaJSP9QJfam9w'
 
 export default function ContactSection() {
   const formRef = useRef(null)
   const [sending, setSending] = useState(false)
   const [status, setStatus] = useState(null) // 'success' | 'error' | null
+  const [errorDetail, setErrorDetail] = useState('')
+  const [fallbackMailto, setFallbackMailto] = useState('')
   const [inquiryType, setInquiryType] = useState('Software Engineering')
 
   const scopes = [
@@ -24,19 +26,87 @@ export default function ContactSection() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (!formRef.current) return
+
+    const fd = new FormData(formRef.current)
+    const senderName = String(fd.get('user_name') || '').trim()
+    const senderEmail = String(fd.get('user_email') || '').trim()
+    const senderMessage = String(fd.get('message') || '').trim()
+
+    if (!senderName || !senderEmail || !senderMessage) return
+
     setSending(true)
     setStatus(null)
+    setErrorDetail('')
+
+    // Pre-build a direct mailto fallback in case EmailJS service/Gmail OAuth needs reconnect
+    const subjectEnc = encodeURIComponent(`[${inquiryType}] Portfolio Inquiry from ${senderName}`)
+    const bodyEnc = encodeURIComponent(
+      `Name: ${senderName}\nEmail: ${senderEmail}\nInquiry Type: ${inquiryType}\n\n${senderMessage}`
+    )
+    setFallbackMailto(`mailto:${personal.email}?subject=${subjectEnc}&body=${bodyEnc}`)
+
+    // Send all standard EmailJS template variable aliases so template_6072hts resolves reliably
+    const templateParams = {
+      to_email: personal.email,
+      to_name: personal.name,
+      from_name: senderName,
+      user_name: senderName,
+      name: senderName,
+      from_email: senderEmail,
+      user_email: senderEmail,
+      email: senderEmail,
+      reply_to: senderEmail,
+      inquiry_type: inquiryType,
+      subject: `[${inquiryType}] New Message from ${senderName}`,
+      message: `[Inquiry: ${inquiryType}]\n\n${senderMessage}`,
+    }
 
     try {
-      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, PUBLIC_KEY)
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, {
+        publicKey: PUBLIC_KEY,
+      })
       setStatus('success')
       formRef.current?.reset()
-    } catch (err) {
-      console.error('Email sending error:', err)
-      setStatus('error')
+      setTimeout(() => setStatus(null), 8000)
+    } catch (emailJsErr) {
+      console.warn('EmailJS failed, falling back to FormSubmit AJAX:', emailJsErr)
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${personal.email}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: senderName,
+            email: senderEmail,
+            inquiry_type: inquiryType,
+            message: senderMessage,
+            _replyto: senderEmail,
+            _subject: `[${inquiryType}] New Portfolio Inquiry from ${senderName}`,
+            _template: 'table',
+            _captcha: 'false',
+          }),
+        })
+
+        const payload = await res.json().catch(() => ({}))
+        if (!res.ok || payload.success === 'false' || payload.success === false) {
+          throw new Error(payload.message || 'Email delivery failed')
+        }
+
+        setStatus('success')
+        formRef.current?.reset()
+        setTimeout(() => setStatus(null), 8000)
+      } catch (fallbackErr) {
+        const reason = fallbackErr?.message || emailJsErr?.text || 'Service unavailable'
+        console.error('Contact dispatch error:', fallbackErr)
+        setErrorDetail(reason)
+        setStatus('error')
+      }
     } finally {
       setSending(false)
-      setTimeout(() => setStatus(null), 7000)
     }
   }
 
@@ -402,16 +472,31 @@ export default function ContactSection() {
                 )}
 
                 {status === 'error' && (
-                  <span
+                  <div
                     style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.45rem',
                       fontFamily: 'var(--font-sans)',
                       fontSize: '0.84rem',
                       color: 'var(--accent)',
                       fontWeight: 500,
                     }}
                   >
-                    ✕ Failed to dispatch. Please email directly.
-                  </span>
+                    <span>
+                      ✕ Could not send via EmailJS{errorDetail ? ` (${errorDetail})` : ''}.
+                    </span>
+                    {fallbackMailto && (
+                      <a
+                        href={fallbackMailto}
+                        className="link-text-arrow"
+                        style={{ fontSize: '0.82rem', color: 'var(--ink)' }}
+                      >
+                        <span>Open pre-filled message in your email app</span>
+                        <span>↗</span>
+                      </a>
+                    )}
+                  </div>
                 )}
               </div>
             </form>
