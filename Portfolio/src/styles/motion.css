@@ -270,6 +270,615 @@
   }
 }
 
+.scroll-hud-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.22rem 0.58rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.35s ease, color 0.35s ease;
+}
+
+.scroll-hud-mode-badge.is-engineering {
+  border-color: rgba(59, 130, 246, 0.45);
+  color: #60a5fa;
+}
+
+[data-theme="light"] .scroll-hud-mode-badge.is-engineering {
+  color: #2563eb;
+}
+
+.scroll-hud-mode-badge.is-photography {
+  border-color: rgba(255, 90, 54, 0.5);
+  color: var(--accent);
+}
+
+.scroll-hud-mode-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* ── Floating Full-Body Transparent 3D Character Companion ────────── */
+.floating-3d-companion {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: clamp(280px, 25vw, 400px);
+  height: clamp(380px, 64vh, 560px);
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 979px) {
+  .floating-3d-companion {
+    display: none;
+  }
+}
+
+.floating-companion-aura {
+  position: absolute;
+  inset: 12% 8%;
+  border-radius: 50%;
+  filter: blur(48px);
+  opacity: 0.42;
+  transition: background 0.6s ease;
+}
+
+.floating-3d-companion.is-engineering .floating-companion-aura {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.55), transparent 70%);
+}
+
+.floating-3d-companion.is-photography .floating-companion-aura {
+  background: radial-gradient(circle, rgba(255, 90, 54, 0.62), transparent 70%);
+}
+
+.floating-companion-figure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.companion-pose {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(0.9) rotateY(-24deg);
+  transition:
+    opacity 0.55s var(--ease-editorial),
+    transform 0.72s var(--ease-editorial);
+}
+
+.companion-pose.is-active {
+  opacity: 1;
+  transform: scale(1) rotateY(0deg);
+}
+
+.companion-cutout-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.42));
+}
+
+[data-theme="light"] .companion-cutout-img {
+  filter: drop-shadow(0 18px 28px rgba(17, 17, 20, 0.2));
+}
+
+.floating-companion-ground {
+  position: absolute;
+  bottom: 5.5%;
+  left: 50%;
+  width: 62%;
+  height: 40px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.floating-companion-shadow {
+  position: absolute;
+  inset: 10px 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), transparent 72%);
+  filter: blur(6px);
+}
+
+[data-theme="light"] .floating-companion-shadow {
+  background: radial-gradient(ellipse at center, rgba(17, 17, 20, 0.24), transparent 72%);
+}
+
+.floating-companion-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(59, 130, 246, 0.45);
+  box-shadow: 0 0 22px rgba(59, 130, 246, 0.25);
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.floating-3d-companion.is-photography .floating-companion-ring {
+  border-color: rgba(255, 90, 54, 0.55);
+  box-shadow: 0 0 24px rgba(255, 90, 54, 0.32);
+}
+
+.companion-shutter-flare {
+  position: absolute;
+  top: 26%;
+  left: 52%;
+  width: 140px;
+  height: 140px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(255, 195, 130, 0.72) 32%, transparent 72%);
+  pointer-events: none;
+  z-index: 5;
+  animation: companionShutterFlash 0.28s ease-out forwards;
+}
+
+@keyframes companionShutterFlash {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.45); }
+  45% { opacity: 1; transform: translate(-50%, -50%) scale(1.35); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.7); }
+}
+
+/* ── Open Asymmetric 3D Character Hero & Visual Stage Layouts ────── */
+.hero-open-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.hero-open-copy-card {
+  text-align: left;
+  padding: clamp(2rem, 4vw, 3.4rem) clamp(1.35rem, 3.4vw, 3rem);
+  margin: 0;
+}
+
+.hero-open-character-space {
+  display: none;
+  position: relative;
+  min-height: 440px;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.75rem;
+  pointer-events: none;
+}
+
+.hero-3d-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 980px) {
+  .hero-open-layout {
+    grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+    gap: clamp(2.25rem, 4vw, 4rem);
+  }
+  .hero-open-character-space {
+    display: flex;
+  }
+}
+
+/* Open Left 3D Stage for Photography Character + Right Glass Practices */
+.visual-open-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.visual-open-character-space {
+  display: none;
+  position: relative;
+  min-height: 440px;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.75rem;
+  pointer-events: none;
+}
+
+@media (min-width: 980px) {
+  .visual-open-layout {
+    grid-template-columns: minmax(320px, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(2.25rem, 4vw, 4rem);
+  }
+  .visual-open-character-space {
+    display: flex;
+  }
+}
+
+/* ── Industry-Standard Split Dual-Identity Hero & 3D Character Stage ── */
+.hero-split-shell {
+  text-align: left;
+  padding: clamp(2rem, 4.2vw, 3.6rem) clamp(1.35rem, 3.6vw, 3.2rem);
+}
+
+.hero-split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .hero-split-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.hero-split-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-author-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.45rem;
+}
+
+.hero-mini-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-strong);
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.discipline-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  margin-bottom: 1.55rem;
+  flex-wrap: wrap;
+}
+
+.discipline-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  transition: all 0.28s var(--ease-editorial);
+}
+
+.discipline-tab:hover {
+  color: var(--ink);
+}
+
+.discipline-tab.is-active {
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.discipline-tab.is-active.is-engineering {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+}
+
+.discipline-tab.is-active.is-photography {
+  background: linear-gradient(135deg, #e54d2e, #ff6b4a);
+}
+
+.discipline-tab-icon {
+  font-size: 0.74rem;
+  opacity: 0.95;
+}
+
+.hero-split-headline {
+  font-size: clamp(2.1rem, 4.4vw, 3.7rem);
+  line-height: 1.04;
+  margin: 0 0 1.25rem 0;
+  max-width: 640px;
+}
+
+.hero-split-sub {
+  max-width: 540px;
+  margin: 0 0 2rem 0;
+  font-size: clamp(0.96rem, 1.35vw, 1.12rem);
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.hero-split-visual {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* ── Interactive 3D Character Stage (Code Mode & Camera Viewfinder Mode) ── */
+.character-3d-stage {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background-color: #08090d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.character-3d-stage.is-engineering {
+  border-color: rgba(59, 130, 246, 0.32);
+}
+
+.character-3d-stage.is-photography {
+  border-color: rgba(255, 90, 54, 0.38);
+}
+
+.character-stage-glow {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.55s ease;
+}
+
+.character-3d-stage.is-engineering .character-stage-glow {
+  background: radial-gradient(circle at 65% 42%, rgba(59, 130, 246, 0.24), transparent 62%);
+}
+
+.character-3d-stage.is-photography .character-stage-glow {
+  background: radial-gradient(circle at 42% 45%, rgba(255, 90, 54, 0.28), transparent 62%);
+}
+
+.character-hud-top,
+.character-hud-bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.72rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(246, 246, 249, 0.78);
+  background: rgba(8, 9, 13, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.character-hud-top {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.character-hud-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.character-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: #f6f6f9;
+  font-weight: 600;
+}
+
+.character-hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: studioPulse 2s ease-in-out infinite;
+}
+
+.character-hud-dot.is-engineering {
+  background-color: #3b82f6;
+  box-shadow: 0 0 10px #3b82f6;
+}
+
+.character-hud-dot.is-photography {
+  background-color: #ff5a36;
+  box-shadow: 0 0 10px #ff5a36;
+}
+
+.character-hud-meta {
+  color: rgba(246, 246, 249, 0.5);
+}
+
+.character-hud-accent {
+  color: #ff7355;
+  font-weight: 600;
+}
+
+.character-3d-stage.is-engineering .character-hud-accent {
+  color: #60a5fa;
+}
+
+.character-image-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #08090d;
+  z-index: 1;
+}
+
+.character-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.55s var(--ease-editorial), transform 0.7s var(--ease-editorial);
+  pointer-events: none;
+}
+
+.character-layer.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.character-3d-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: characterFloat 5.6s ease-in-out infinite;
+}
+
+@keyframes characterFloat {
+  0%, 100% { transform: translateY(0px) scale(1.01); }
+  50% { transform: translateY(-6px) scale(1.025); }
+}
+
+/* Camera Viewfinder HUD Overlay */
+.viewfinder-brackets {
+  position: absolute;
+  inset: 14px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.viewfinder-brackets.is-visible {
+  opacity: 1;
+}
+
+.vf-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(255, 90, 54, 0.85);
+  border-style: solid;
+}
+
+.vf-tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.vf-tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.vf-bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.vf-br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+
+.vf-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+}
+
+.code-stage-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  transition: opacity 0.4s ease;
+}
+
+.code-stage-grid.is-visible {
+  opacity: 0.45;
+}
+
+.shutter-flash-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92), rgba(255, 160, 120, 0.45));
+  pointer-events: none;
+  animation: shutterFlash 0.24s ease-out forwards;
+}
+
+@keyframes shutterFlash {
+  0% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+/* Engineering pillar accent bar override */
+.capability-col.is-engineering::before {
+  background-color: var(--accent-blue);
+}
+
+/* ── Photography Section 2-Column 3D Showcase ── */
+.visual-split-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.visual-character-col {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+@media (min-width: 960px) {
+  .visual-split-layout {
+    grid-template-columns: 0.86fr 1.14fr;
+    align-items: center;
+  }
+  .visual-character-col {
+    margin: 0;
+  }
+}
+
 /* ── Studio Motion, Lenis Smooth Scroll & GSAP Choreography Styles ── */
 
 /* Lenis Recommended Base Rules */

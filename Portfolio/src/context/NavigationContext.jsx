@@ -6,6 +6,8 @@ const NavigationContext = createContext({
   navigate: () => {},
   pathname: '/',
   theme: 'dark',
+  activeMode: 'engineering',
+  setManualMode: () => {},
 })
 
 export function NavigationProvider({ value, children }) {

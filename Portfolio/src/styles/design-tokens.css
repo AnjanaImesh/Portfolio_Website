@@ -37,10 +37,10 @@
   --radius-sm: 12px;
 
   /* Layout Spacing */
-  --container-max: 1240px;
+  --container-max: 1260px;
   --container-narrow: 920px;
-  --pad-x: clamp(1.25rem, 3.5vw, 3rem);
-  --pad-shell: clamp(3rem, 5.5vw, 5.5rem) clamp(1.5rem, 4vw, 3.5rem);
+  --pad-x: clamp(1.5rem, 4.5vw, 3.75rem);
+  --pad-shell: clamp(3rem, 5.5vw, 5.2rem) clamp(1.75rem, 4vw, 3.5rem);
   --pad-section-gap: clamp(2.5rem, 4vw, 4.5rem);
 
   /* Animation Timings */

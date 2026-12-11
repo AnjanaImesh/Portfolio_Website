@@ -7,6 +7,8 @@ export default function CapabilitiesGrid() {
   const capabilityColumns = [
     {
       index: '01',
+      discipline: 'engineering',
+      badge: '</> CODE',
       title: 'Frontend Systems',
       subtitle: 'React & Next.js',
       description:
@@ -15,6 +17,8 @@ export default function CapabilitiesGrid() {
     },
     {
       index: '02',
+      discipline: 'engineering',
+      badge: '</> CODE',
       title: 'Backend & APIs',
       subtitle: 'Spring Boot & Node.js',
       description:
@@ -23,6 +27,8 @@ export default function CapabilitiesGrid() {
     },
     {
       index: '03',
+      discipline: 'photography',
+      badge: '◉ CAMERA',
       title: 'Commercial Media',
       subtitle: 'Onex Media Direction',
       description:
@@ -31,6 +37,8 @@ export default function CapabilitiesGrid() {
     },
     {
       index: '04',
+      discipline: 'photography',
+      badge: '◉ CAMERA',
       title: 'Portraiture & Wedding',
       subtitle: 'GradPortraits & Moonory',
       description:
@@ -72,21 +80,43 @@ export default function CapabilitiesGrid() {
             <Tilt3DCard
               key={col.title}
               maxTilt={7}
-              className="capability-col glass-3d-pillar"
+              className={`capability-col glass-3d-pillar is-${col.discipline}`}
               style={{ display: 'flex', flexDirection: 'column' }}
-              data-cursor="3D TILT"
+              data-cursor={col.discipline === 'engineering' ? 'CODE </>' : 'LENS ◉'}
             >
               <div
                 style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.74rem',
-                  letterSpacing: '0.1em',
-                  color: 'var(--accent)',
-                  fontWeight: 650,
-                  marginBottom: '0.8rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  marginBottom: '0.85rem',
                 }}
               >
-                [{col.index}]
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.74rem',
+                    letterSpacing: '0.1em',
+                    color: col.discipline === 'engineering' ? 'var(--accent-blue)' : 'var(--accent)',
+                    fontWeight: 650,
+                  }}
+                >
+                  [{col.index}]
+                </span>
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.64rem',
+                    letterSpacing: '0.1em',
+                    padding: '0.2rem 0.55rem',
+                    borderRadius: 'var(--radius-pill)',
+                    border: '1px solid var(--border)',
+                    color: col.discipline === 'engineering' ? 'var(--accent-blue)' : 'var(--accent)',
+                    backgroundColor: 'var(--surface)',
+                  }}
+                >
+                  {col.badge}
+                </span>
               </div>
 
               <h3

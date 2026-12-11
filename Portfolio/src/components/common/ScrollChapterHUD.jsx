@@ -13,9 +13,9 @@ const CHAPTERS = [
 ]
 
 /**
- * Floating minimal right-edge 3D scroll chapter telemetry rail (Desktop Home only).
+ * Floating minimal right-edge 3D scroll chapter & discipline mode telemetry rail.
  */
-export default function ScrollChapterHUD({ visible }) {
+export default function ScrollChapterHUD({ visible, activeMode = 'engineering' }) {
   const [activeId, setActiveId] = useState('top')
   const [percent, setPercent] = useState(0)
 
@@ -47,8 +47,14 @@ export default function ScrollChapterHUD({ visible }) {
 
   if (!visible) return null
 
+  const isPhoto = activeMode === 'photography'
+
   return (
     <aside className="scroll-chapter-hud" aria-label="Page section navigation">
+      <div className={`scroll-hud-mode-badge is-${activeMode}`}>
+        <span className="scroll-hud-mode-dot" />
+        <span>{isPhoto ? 'LENS' : 'CODE'}</span>
+      </div>
       <div className="scroll-hud-percent">{String(percent).padStart(2, '0')}%</div>
       <div className="scroll-hud-list">
         {CHAPTERS.map((ch) => {

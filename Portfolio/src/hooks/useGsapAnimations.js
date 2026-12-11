@@ -114,6 +114,7 @@ export function useGsapAnimations(containerRef, dependencies = [], options = {})
         const headline = heroShell.querySelector('.display-hero')
         const subheadline = heroShell.querySelector('.subheadline')
         const ctaButtons = heroShell.querySelectorAll('.btn-pill, .btn-pill-subtle')
+        const heroVisual = heroShell.querySelector('.hero-split-visual')
         const marquee = heroShell.querySelector('.hero-marquee-wrapper')
 
         const heroWords = headline ? splitElementWords(headline, restoreMap) : []
@@ -201,6 +202,21 @@ export function useGsapAnimations(containerRef, dependencies = [], options = {})
                 ease: 'power3.out',
               },
               '-=0.42'
+            )
+          }
+
+          if (heroVisual) {
+            heroTl.fromTo(
+              heroVisual,
+              { opacity: 0, y: 28, scale: 0.92 },
+              {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.9,
+                ease: 'power4.out',
+              },
+              '-=0.72'
             )
           }
 
@@ -365,7 +381,27 @@ export function useGsapAnimations(containerRef, dependencies = [], options = {})
         })
       }
 
-      // ── 5. VISUAL PRACTICES STAGGER REVEAL ────────────────────────
+      // ── 5. VISUAL PRACTICES & 3D PHOTOGRAPHER STAGE REVEAL ────────
+      const visualCharCol = root.querySelector('.visual-character-col')
+      if (visualCharCol) {
+        gsap.fromTo(
+          visualCharCol,
+          { opacity: 0, y: 36, scale: 0.93 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.9,
+            ease: 'power4.out',
+            scrollTrigger: {
+              trigger: visualCharCol,
+              start: 'top 84%',
+              toggleActions: 'play none none none',
+            },
+          }
+        )
+      }
+
       const practiceRows = root.querySelectorAll('.minimal-practice-row')
       if (practiceRows.length) {
         gsap.fromTo(

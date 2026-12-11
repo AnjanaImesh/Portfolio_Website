@@ -53,7 +53,10 @@ export default function SelectedWork({ onNavigate }) {
           }}
         >
           <div>
-            <div className="section-pill-tag" style={{ marginBottom: '0.6rem' }}>Selected Work</div>
+            <div className="section-pill-tag" style={{ marginBottom: '0.6rem' }}>
+              <span style={{ color: 'var(--accent-blue)' }}>&lt;/&gt;</span>
+              <span>Selected Work • Engineering Mode</span>
+            </div>
             <h2 className="display-section" style={{ margin: 0 }}>
               Recent engineering projects.
             </h2>
