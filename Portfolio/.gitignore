@@ -13,6 +13,8 @@ check_url.cjs
 node_modules/
 
 # Production build output
+.next/
+out/
 dist/
 build/
 dist-ssr/

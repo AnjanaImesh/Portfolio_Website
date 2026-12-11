@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useEffect, useCallback } from 'react'
 
 export default function Lightbox({ item, onClose, onPrev, onNext, hasPrev, hasNext }) {
@@ -13,9 +15,11 @@ export default function Lightbox({ item, onClose, onPrev, onNext, hasPrev, hasNe
   useEffect(() => {
     if (!item) return
     document.body.style.overflow = 'hidden'
+    window.__lenis?.stop()
     window.addEventListener('keydown', handleKeyDown)
     return () => {
       document.body.style.overflow = ''
+      window.__lenis?.start()
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [item, handleKeyDown])

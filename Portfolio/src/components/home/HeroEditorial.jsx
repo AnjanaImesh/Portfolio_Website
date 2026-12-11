@@ -1,15 +1,26 @@
+'use client'
+
 import React from 'react'
 import { personal } from '../../data/portfolioData.js'
+import { scrollToTarget } from '../../hooks/useSmoothScroll.js'
+import { useAppNavigation } from '../../context/NavigationContext.jsx'
 
 export default function HeroEditorial({ onNavigate }) {
-  const scrollToSection = (id) => {
+  const { navigate } = useAppNavigation()
+  const goTo = onNavigate || navigate
+
+  const handleScrollTo = (id) => {
     const el = document.getElementById(id)
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
+      scrollToTarget(el, { offset: -76, duration: 1.3 })
+    } else if (id === 'contact') {
+      goTo?.('/contact')
     }
   }
 
   const focusStack = [
+    'Next.js',
+    'Three.js / WebGL',
     'Spring Boot',
     'React',
     'Node.js',
@@ -21,16 +32,18 @@ export default function HeroEditorial({ onNavigate }) {
   ]
 
   return (
-    <section
-      id="top"
-      style={{
-        paddingTop: 'clamp(5.5rem, 8vw, 7.5rem)',
-        paddingBottom: 'clamp(1rem, 2vw, 2rem)',
-      }}
-    >
+    <section id="top" className="hero-3d-stage">
       <div className="container">
-        {/* ── Large Soft Section Shell for Hero (Matching Visual Reference) ── */}
-        <div className="section-shell" style={{ textAlign: 'center' }}>
+        {/* ── Translucent Glass Hero Stage Letting Live 3D Sculpture Shine Through ── */}
+        <div className="hero-3d-glass-panel">
+          {/* Live Interactive 3D Status Pill */}
+          <div className="hero-3d-badge-row hero-identity-line">
+            <span className="hero-live-pulse" />
+            <span>INTERACTIVE 3D STUDIO • COLOMBO, LK</span>
+          </div>
+
+          <br />
+
           {/* Centered Compact Avatar with Friendly Speech Bubble */}
           <div
             style={{
@@ -38,17 +51,18 @@ export default function HeroEditorial({ onNavigate }) {
               alignItems: 'center',
               justifyContent: 'center',
               position: 'relative',
-              marginBottom: '1.8rem',
+              marginBottom: '1.6rem',
             }}
           >
             <div
+              className="hero-avatar-wrap"
               style={{
-                width: '76px',
-                height: '76px',
+                width: '78px',
+                height: '78px',
                 borderRadius: '50%',
                 overflow: 'hidden',
-                border: '2px solid var(--surface)',
-                boxShadow: '0 4px 16px rgba(0, 0, 0, 0.06)',
+                border: '2px solid rgba(255, 255, 255, 0.22)',
+                boxShadow: '0 8px 28px rgba(0, 0, 0, 0.28)',
                 backgroundColor: 'var(--border)',
               }}
             >
@@ -73,17 +87,17 @@ export default function HeroEditorial({ onNavigate }) {
               style={{
                 position: 'absolute',
                 top: '-4px',
-                right: '-80px',
-                backgroundColor: 'var(--surface)',
+                right: '-84px',
+                backgroundColor: 'var(--surface-elevated)',
                 border: '1px solid var(--border)',
-                padding: '0.25rem 0.65rem',
+                padding: '0.28rem 0.7rem',
                 borderRadius: 'var(--radius-pill)',
                 fontFamily: 'var(--font-sans)',
                 fontSize: '0.74rem',
                 fontWeight: 500,
                 color: 'var(--ink)',
                 whiteSpace: 'nowrap',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
+                boxShadow: '0 6px 18px rgba(0, 0, 0, 0.16)',
               }}
               className="hero-avatar-badge"
             >
@@ -94,10 +108,11 @@ export default function HeroEditorial({ onNavigate }) {
           {/* Identity & Career Position */}
           <div style={{ marginBottom: '1.2rem' }}>
             <div
+              className="hero-identity-line"
               style={{
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.78rem',
-                letterSpacing: '0.12em',
+                letterSpacing: '0.14em',
                 textTransform: 'uppercase',
                 color: 'var(--ink-muted)',
                 marginBottom: '0.4rem',
@@ -106,11 +121,12 @@ export default function HeroEditorial({ onNavigate }) {
               ANJANA IMESH
             </div>
             <div
+              className="hero-identity-line"
               style={{
                 fontFamily: 'var(--font-sans)',
                 fontSize: '0.88rem',
                 fontWeight: 600,
-                letterSpacing: '0.04em',
+                letterSpacing: '0.06em',
                 textTransform: 'uppercase',
                 color: 'var(--accent)',
               }}
@@ -119,12 +135,12 @@ export default function HeroEditorial({ onNavigate }) {
             </div>
           </div>
 
-          {/* Centered Main Statement (Calm, Modern, Authorial) */}
+          {/* Centered Main Statement (Split-Word Masked Reveal) */}
           <h1
             className="display-hero"
             style={{
-              maxWidth: '820px',
-              margin: '0 auto 1.5rem auto',
+              maxWidth: '860px',
+              margin: '0 auto 1.4rem auto',
             }}
           >
             Building resilient software systems & framing authentic stories.
@@ -133,14 +149,14 @@ export default function HeroEditorial({ onNavigate }) {
           <p
             className="subheadline"
             style={{
-              maxWidth: '580px',
-              margin: '0 auto 2.4rem auto',
+              maxWidth: '600px',
+              margin: '0 auto 2.3rem auto',
             }}
           >
-            Focused on reliable full-stack architectures, clean database systems, and human-centered visual media. Based in Sri Lanka.
+            Focused on reliable full-stack architectures, clean database systems, and human-centered visual media. Move cursor & scroll to interact with the 3D studio.
           </p>
 
-          {/* Compact Centered CTAs */}
+          {/* Compact Centered Magnetic CTAs */}
           <div
             style={{
               display: 'flex',
@@ -152,8 +168,10 @@ export default function HeroEditorial({ onNavigate }) {
           >
             <button
               type="button"
-              onClick={() => scrollToSection('work')}
+              onClick={() => handleScrollTo('work')}
               className="btn-pill"
+              data-magnetic
+              data-cursor="EXPLORE"
             >
               <span>View my work</span>
               <span style={{ fontSize: '0.84rem' }}>↓</span>
@@ -161,24 +179,30 @@ export default function HeroEditorial({ onNavigate }) {
 
             <button
               type="button"
-              onClick={() => scrollToSection('contact')}
+              onClick={() => handleScrollTo('contact')}
               className="btn-pill-subtle"
+              data-magnetic
+              data-cursor="CONTACT"
             >
               <span>Contact me</span>
               <span style={{ fontSize: '0.84rem' }}>→</span>
             </button>
           </div>
 
-          {/* Clean Monochrome Partner / Tech Strip Underneath */}
-          <div className="partner-strip">
-            {focusStack.map((tech, idx) => (
-              <span key={tech} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem' }}>
-                <span>{tech}</span>
-                {idx < focusStack.length - 1 && (
-                  <span style={{ color: 'var(--border)', fontSize: '0.7rem' }}>•</span>
-                )}
-              </span>
-            ))}
+          {/* Seamless Infinite Smooth Marquee Strip */}
+          <div className="hero-marquee-wrapper" aria-label="Core stack and ventures">
+            <div className="hero-marquee-track">
+              {[0, 1].map((dupIdx) => (
+                <div key={dupIdx} className="hero-marquee-group" aria-hidden={dupIdx === 1}>
+                  {focusStack.map((tech) => (
+                    <span key={`${dupIdx}-${tech}`} className="hero-marquee-item">
+                      <span>{tech}</span>
+                      <span className="hero-marquee-dot" />
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>

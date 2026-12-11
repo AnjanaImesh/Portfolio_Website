@@ -1,21 +1,28 @@
+'use client'
+
 import { useState, useEffect } from 'react'
 
 export function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === 'undefined') return 'light'
-    const stored = localStorage.getItem('theme')
-    if (stored === 'light' || stored === 'dark') return stored
-    // Default explicitly to clean white theme
-    return 'light'
-  })
+  // Default to obsidian dark studio mode so the 3D optical scene shines immediately
+  const [theme, setTheme] = useState('dark')
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem('theme', theme)
-  }, [theme])
+    const stored = localStorage.getItem('theme')
+    if (stored === 'light' || stored === 'dark') {
+      setTheme(stored)
+      document.documentElement.setAttribute('data-theme', stored)
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark')
+    }
+  }, [])
 
   const toggleTheme = () => {
-    setTheme(prev => (prev === 'light' ? 'dark' : 'light'))
+    setTheme((prev) => {
+      const next = prev === 'light' ? 'dark' : 'light'
+      document.documentElement.setAttribute('data-theme', next)
+      localStorage.setItem('theme', next)
+      return next
+    })
   }
 
   return { theme, toggleTheme, isDark: theme === 'dark' }

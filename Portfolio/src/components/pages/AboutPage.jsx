@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import { personal, careerTimeline } from '../../data/portfolioData.js'
 
@@ -30,8 +32,9 @@ export default function AboutPage({ onNavigate }) {
   ]
 
   return (
-    <div style={{ paddingTop: 'clamp(6.5rem, 10vw, 9rem)', minHeight: '80vh', backgroundColor: 'var(--bg)' }}>
+    <div style={{ paddingTop: 'clamp(6.5rem, 10vw, 9rem)', minHeight: '80vh', backgroundColor: 'transparent' }}>
       <div className="container">
+        <div className="glass-content-stage">
         {/* Header Bar */}
         <div
           style={{
@@ -316,6 +319,7 @@ export default function AboutPage({ onNavigate }) {
               </div>
             ))}
           </div>
+        </div>
         </div>
       </div>
 

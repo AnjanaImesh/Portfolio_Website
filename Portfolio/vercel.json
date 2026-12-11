@@ -1,8 +1,5 @@
 {
-  "framework": "vite",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "installCommand": "npm install",
+  "framework": "nextjs",
   "redirects": [
     {
       "source": "/(.*)",
@@ -10,8 +7,5 @@
       "destination": "https://anjanai.site/$1",
       "permanent": true
     }
-  ],
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

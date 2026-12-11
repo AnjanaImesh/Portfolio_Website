@@ -1,13 +1,27 @@
-import React, { useState, useEffect } from 'react'
+'use client'
+
+import React, { useState, useEffect, useRef } from 'react'
+import { gsap } from 'gsap'
 import { personal } from '../../data/portfolioData.js'
 
 export default function Navbar({ currentRoute, onNavigate, theme, onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const lastScrollY = useRef(0)
+  const drawerRef = useRef(null)
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
+      const currentY = window.scrollY
+      setScrolled(currentY > 20)
+
+      if (currentY > 140 && currentY > lastScrollY.current + 6) {
+        setHidden(true)
+      } else if (currentY < lastScrollY.current - 4 || currentY <= 80) {
+        setHidden(false)
+      }
+      lastScrollY.current = currentY
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
@@ -15,12 +29,25 @@ export default function Navbar({ currentRoute, onNavigate, theme, onToggleTheme 
 
   useEffect(() => {
     if (mobileMenuOpen) {
+      setHidden(false)
       document.body.style.overflow = 'hidden'
+      window.__lenis?.stop()
+
+      if (drawerRef.current) {
+        const links = drawerRef.current.querySelectorAll('a')
+        gsap.fromTo(
+          links,
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power3.out' }
+        )
+      }
     } else {
       document.body.style.overflow = ''
+      window.__lenis?.start()
     }
     return () => {
       document.body.style.overflow = ''
+      window.__lenis?.start()
     }
   }, [mobileMenuOpen])
 
@@ -47,14 +74,14 @@ export default function Navbar({ currentRoute, onNavigate, theme, onToggleTheme 
         right: 0,
         zIndex: 1000,
         backgroundColor: scrolled
-          ? 'rgba(255, 255, 255, 0.92)'
+          ? 'rgba(247, 247, 245, 0.78)'
           : 'transparent',
         backdropFilter: scrolled ? 'blur(16px)' : 'none',
         WebkitBackdropFilter: scrolled ? 'blur(16px)' : 'none',
         borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
         transition: 'background-color 0.25s ease, border-color 0.25s ease',
       }}
-      className="site-navbar"
+      className={`site-navbar${hidden && !mobileMenuOpen ? ' is-hidden' : ''}`}
     >
       <div
         className="container"
@@ -147,6 +174,8 @@ export default function Navbar({ currentRoute, onNavigate, theme, onToggleTheme 
             target="_blank"
             rel="noopener noreferrer"
             className="navbar-resume-btn"
+            data-magnetic
+            data-cursor="RESUME ↗"
             style={{
               fontFamily: 'var(--font-sans)',
               fontSize: '0.82rem',
@@ -272,6 +301,7 @@ export default function Navbar({ currentRoute, onNavigate, theme, onToggleTheme 
 
       {/* Mobile Drawer */}
       <div
+        ref={drawerRef}
         className="navbar-mobile-drawer"
         style={{
           position: 'fixed',
@@ -339,7 +369,7 @@ export default function Navbar({ currentRoute, onNavigate, theme, onToggleTheme 
 
       <style>{`
         [data-theme="dark"] .site-navbar {
-          background-color: ${scrolled ? 'rgba(12, 12, 13, 0.92)' : 'transparent'} !important;
+          background-color: ${scrolled ? 'rgba(7, 7, 9, 0.72)' : 'transparent'} !important;
         }
         .navbar-mobile-toggle { display: none !important; }
         @media (max-width: 768px) {

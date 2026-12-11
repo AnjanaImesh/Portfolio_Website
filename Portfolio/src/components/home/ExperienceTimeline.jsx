@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 
 export default function ExperienceTimeline({ onNavigate }) {
@@ -37,6 +39,7 @@ export default function ExperienceTimeline({ onNavigate }) {
       }}
     >
       <div className="container">
+        <div className="glass-content-stage">
         {/* Section Header */}
         <div
           style={{
@@ -140,6 +143,7 @@ export default function ExperienceTimeline({ onNavigate }) {
               </div>
             </div>
           ))}
+        </div>
         </div>
       </div>
 

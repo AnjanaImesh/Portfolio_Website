@@ -1,80 +1,82 @@
-/* ── Refined Clean White & Soft Shell Design System Tokens ────────── */
+/* ── 3D Obsidian Studio & Light Gallery Design System Tokens ──────── */
 
 :root {
-  /* Clean White Palette Inspired by Minimal Reference */
-  --bg: #FFFFFF;
-  --bg-shell: #F7F7F5;
-  --bg-subtle: #FAFAFA;
-  --surface: #FFFFFF;
-  --surface-elevated: #FFFFFF;
-  
-  --ink: #111111;
-  --ink-secondary: #666666;
-  --ink-muted: #8E8E93;
-  
-  --border: #E7E7E4;
-  --border-subtle: rgba(17, 17, 17, 0.06);
-  --border-strong: #111111;
-  
-  /* Restrained Single Accent (Used Sparingly for Deliberate Highlights) */
-  --accent: #E54D2E;
-  --accent-muted: rgba(229, 77, 46, 0.08);
-  --accent-ink: #FFFFFF;
-  --accent-hover: #D63D25;
-  --accent-blue: #1D4ED8;
+  /* Light Gallery Theme (Adapts cleanly over Light 3D Studio Scene) */
+  --bg: #f7f7f5;
+  --bg-shell: rgba(255, 255, 255, 0.72);
+  --bg-subtle: rgba(255, 255, 255, 0.56);
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-elevated: rgba(255, 255, 255, 0.94);
 
-  /* Typography */
-  --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', 'SF Mono', Consolas, monospace;
-  --font-serif: 'Newsreader', 'Times New Roman', Georgia, serif;
+  --ink: #111114;
+  --ink-secondary: #4e5058;
+  --ink-muted: #767882;
 
-  /* Large Soft Shell Geometry (As in Visual Reference) */
-  --radius-shell: clamp(32px, 4vw, 52px);
-  --radius-shell-sm: 22px;
+  --border: rgba(17, 17, 20, 0.1);
+  --border-subtle: rgba(17, 17, 20, 0.05);
+  --border-strong: rgba(17, 17, 20, 0.25);
+
+  /* Signature Vermilion Optical Accent */
+  --accent: #ff5233;
+  --accent-muted: rgba(255, 82, 51, 0.12);
+  --accent-ink: #ffffff;
+  --accent-hover: #ff6a4f;
+  --accent-blue: #3b82f6;
+
+  /* Next.js Google Fonts */
+  --font-display: var(--font-inter-tight), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: var(--font-geist), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-geist-mono), 'SF Mono', Consolas, monospace;
+  --font-serif: var(--font-newsreader), 'Times New Roman', Georgia, serif;
+
+  /* Large Soft Shell Geometry */
+  --radius-shell: clamp(28px, 3.6vw, 46px);
+  --radius-shell-sm: 20px;
   --radius-pill: 9999px;
   --radius-card: 20px;
-  --radius-sm: 10px;
-  
+  --radius-sm: 12px;
+
   /* Layout Spacing */
   --container-max: 1240px;
   --container-narrow: 920px;
   --pad-x: clamp(1.25rem, 3.5vw, 3rem);
-  --pad-shell: clamp(3.5rem, 6vw, 6.5rem) clamp(1.5rem, 4vw, 3.5rem);
+  --pad-shell: clamp(3rem, 5.5vw, 5.5rem) clamp(1.5rem, 4vw, 3.5rem);
   --pad-section-gap: clamp(2.5rem, 4vw, 4.5rem);
 
   /* Animation Timings */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
   --duration-fast: 180ms;
-  --duration-base: 300ms;
-  --duration-slow: 600ms;
+  --duration-base: 320ms;
+  --duration-slow: 640ms;
 }
 
-/* Dark Mode: Graphite & Subtle Shell Tones */
+/* Default Dark Mode: Deep Obsidian 3D Studio */
 [data-theme="dark"] {
-  --bg: #0C0C0D;
-  --bg-shell: #151517;
-  --bg-subtle: #19191C;
-  --surface: #1E1E22;
-  --surface-elevated: #242429;
-  
-  --ink: #F7F7F8;
-  --ink-secondary: #9AA0A6;
-  --ink-muted: #6B7280;
-  
-  --border: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.04);
-  --border-strong: rgba(255, 255, 255, 0.25);
-  
-  --accent: #FF5A36;
-  --accent-muted: rgba(255, 90, 54, 0.12);
-  --accent-ink: #FFFFFF;
-  --accent-hover: #FF7052;
+  --bg: #070709;
+  --bg-shell: rgba(14, 15, 20, 0.62);
+  --bg-subtle: rgba(20, 21, 28, 0.54);
+  --surface: rgba(22, 23, 30, 0.72);
+  --surface-elevated: rgba(30, 32, 42, 0.85);
+
+  --ink: #f6f6f9;
+  --ink-secondary: #a4a8b6;
+  --ink-muted: #767b8c;
+
+  --border: rgba(255, 255, 255, 0.1);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  --accent: #ff5a36;
+  --accent-muted: rgba(255, 90, 54, 0.14);
+  --accent-ink: #ffffff;
+  --accent-hover: #ff7355;
 }
 
 /* Base Reset & Core Setup */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -82,7 +84,6 @@
 
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   background-color: var(--bg);
   color: var(--ink);
@@ -105,7 +106,8 @@ a {
   text-decoration: none;
 }
 
-img, video {
+img,
+video {
   max-width: 100%;
   height: auto;
   display: block;
@@ -154,7 +156,9 @@ button {
 
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

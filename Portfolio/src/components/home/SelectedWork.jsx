@@ -1,10 +1,33 @@
-import React, { useState } from 'react'
+'use client'
+
+import React, { useState, useRef, useEffect } from 'react'
+import { gsap } from 'gsap'
 import { engineeringProjects } from '../../data/portfolioData.js'
+import { useAppNavigation } from '../../context/NavigationContext.jsx'
+import Tilt3DCard from '../common/Tilt3DCard.jsx'
 
 export default function SelectedWork({ onNavigate }) {
+  const { navigate } = useAppNavigation()
+  const goTo = onNavigate || navigate
   const [activeProjectId, setActiveProjectId] = useState(engineeringProjects[0]?.id || null)
+  const previewFrameRef = useRef(null)
 
   const activeProject = engineeringProjects.find((p) => p.id === activeProjectId) || engineeringProjects[0]
+
+  useEffect(() => {
+    if (!previewFrameRef.current) return
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
+    const activeImg = previewFrameRef.current.querySelector(`[data-project-img="${activeProjectId}"]`)
+    if (activeImg) {
+      gsap.fromTo(
+        activeImg,
+        { scale: 1.08 },
+        { scale: 1, duration: 0.75, ease: 'power3.out', overwrite: 'auto' }
+      )
+    }
+  }, [activeProjectId])
 
   return (
     <section
@@ -15,6 +38,7 @@ export default function SelectedWork({ onNavigate }) {
       }}
     >
       <div className="container">
+        <div className="glass-content-stage">
         {/* Section Header */}
         <div
           style={{
@@ -37,7 +61,7 @@ export default function SelectedWork({ onNavigate }) {
 
           <button
             type="button"
-            onClick={() => onNavigate?.('/work')}
+            onClick={() => goTo?.('/work')}
             className="link-text-arrow"
           >
             <span>View all projects</span>
@@ -70,7 +94,8 @@ export default function SelectedWork({ onNavigate }) {
                     cursor: 'pointer',
                     transition: 'all var(--duration-fast) ease',
                   }}
-                  className="project-list-entry"
+                  className={`project-list-entry${isActive ? ' is-active' : ''}`}
+                  data-cursor="PREVIEW"
                 >
                   <div
                     style={{
@@ -171,6 +196,7 @@ export default function SelectedWork({ onNavigate }) {
                         onClick={(e) => e.stopPropagation()}
                         className="link-text-arrow"
                         style={{ fontSize: '0.78rem' }}
+                        data-cursor="CODE ↗"
                       >
                         <span>Repo</span>
                         <span style={{ fontSize: '0.7rem' }}>↗</span>
@@ -185,6 +211,7 @@ export default function SelectedWork({ onNavigate }) {
                         onClick={(e) => e.stopPropagation()}
                         className="link-text-arrow"
                         style={{ fontSize: '0.78rem', color: 'var(--accent)' }}
+                        data-cursor="LIVE ↗"
                       >
                         <span>Live</span>
                         <span style={{ fontSize: '0.7rem' }}>↗</span>
@@ -196,7 +223,7 @@ export default function SelectedWork({ onNavigate }) {
             })}
           </div>
 
-          {/* Optional Sleek Preview On Active / Hover (Unboxed, Soft Radius) */}
+          {/* Interactive 3D Tilt Preview Stage */}
           <div
             style={{
               position: 'relative',
@@ -206,35 +233,45 @@ export default function SelectedWork({ onNavigate }) {
             }}
             className="work-preview-column"
           >
-            <div
-              style={{
-                width: '100%',
-                aspectRatio: '16/10',
-                borderRadius: 'var(--radius-card)',
-                overflow: 'hidden',
-                backgroundColor: 'var(--bg-shell)',
-                border: '1px solid var(--border)',
-                position: 'relative',
-              }}
+            <Tilt3DCard
+              maxTilt={8}
+              style={{ borderRadius: 'var(--radius-card)' }}
+              data-cursor="3D VIEW"
             >
-              {engineeringProjects.map((p) => (
-                <img
-                  key={p.id}
-                  src={p.image}
-                  alt={p.title}
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    opacity: activeProjectId === p.id ? 1 : 0,
-                    transition: 'opacity 0.4s ease, transform 0.6s ease',
-                    transform: activeProjectId === p.id ? 'scale(1)' : 'scale(1.03)',
-                  }}
-                />
-              ))}
-            </div>
+              <div
+                ref={previewFrameRef}
+                className="work-preview-frame"
+                style={{
+                  width: '100%',
+                  aspectRatio: '16/10',
+                  borderRadius: 'var(--radius-card)',
+                  overflow: 'hidden',
+                  backgroundColor: 'var(--bg-shell)',
+                  border: '1px solid var(--border)',
+                  boxShadow: '0 24px 64px rgba(0, 0, 0, 0.28)',
+                  position: 'relative',
+                }}
+              >
+                {engineeringProjects.map((p) => (
+                  <img
+                    key={p.id}
+                    data-project-img={p.id}
+                    src={p.image}
+                    alt={p.title}
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      opacity: activeProjectId === p.id ? 1 : 0,
+                      transition: 'opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1)',
+                      willChange: 'transform, opacity',
+                    }}
+                  />
+                ))}
+              </div>
+            </Tilt3DCard>
             <div
               style={{
                 marginTop: '0.75rem',
@@ -249,6 +286,7 @@ export default function SelectedWork({ onNavigate }) {
               <span>{activeProject.category}</span>
             </div>
           </div>
+        </div>
         </div>
       </div>
 

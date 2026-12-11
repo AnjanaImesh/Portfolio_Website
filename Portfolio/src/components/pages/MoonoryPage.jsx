@@ -1,14 +1,21 @@
+'use client'
+
 import React, { useState } from 'react'
 import { moonoryGallery } from '../../data/portfolioData.js'
 import Lightbox from '../common/Lightbox.jsx'
+import Tilt3DCard from '../common/Tilt3DCard.jsx'
+import { useAppNavigation } from '../../context/NavigationContext.jsx'
 
 export default function MoonoryPage({ onNavigate }) {
+  const { navigate } = useAppNavigation()
+  const goTo = onNavigate || navigate
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(null)
   const activePhoto = selectedPhotoIndex !== null ? moonoryGallery[selectedPhotoIndex] : null
 
   return (
-    <div style={{ paddingTop: 'clamp(6.5rem, 10vw, 9rem)', minHeight: '85vh', backgroundColor: 'var(--bg)' }}>
+    <div style={{ paddingTop: 'clamp(6.5rem, 10vw, 9rem)', minHeight: '85vh', backgroundColor: 'transparent' }}>
       <div className="container">
+        <div className="glass-content-stage">
         {/* Breadcrumb Header Bar */}
         <div className="section-header-bar">
           <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.8rem' }}>
@@ -16,7 +23,7 @@ export default function MoonoryPage({ onNavigate }) {
               href="/photography"
               onClick={(e) => {
                 e.preventDefault()
-                onNavigate?.('/photography')
+                goTo?.('/photography')
               }}
               style={{
                 fontFamily: 'var(--font-mono)',
@@ -135,12 +142,17 @@ export default function MoonoryPage({ onNavigate }) {
                     cursor: 'pointer',
                   }}
                 >
-                  <div
+                  <Tilt3DCard
+                    maxTilt={6}
                     className="media-frame"
                     style={{
                       aspectRatio: aspect,
                       position: 'relative',
+                      borderRadius: 'var(--radius-card)',
+                      overflow: 'hidden',
+                      border: '1px solid var(--border)',
                     }}
+                    data-cursor="ZOOM"
                   >
                     <img
                       src={photo.src}
@@ -148,7 +160,7 @@ export default function MoonoryPage({ onNavigate }) {
                       loading="lazy"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
-                  </div>
+                  </Tilt3DCard>
 
                   <div
                     style={{
@@ -217,12 +229,13 @@ export default function MoonoryPage({ onNavigate }) {
           </div>
 
           <button
-            onClick={() => onNavigate?.('/contact')}
+            onClick={() => goTo?.('/contact')}
             className="btn-pill"
           >
             <span>Inquire for Moonory Session</span>
             <span>↗</span>
           </button>
+        </div>
         </div>
       </div>
 

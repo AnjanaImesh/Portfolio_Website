@@ -1,5 +1,8 @@
+'use client'
+
 import React, { useState } from 'react'
 import { engineeringProjects } from '../../data/portfolioData.js'
+import Tilt3DCard from '../common/Tilt3DCard.jsx'
 
 export default function WorkPage({ onNavigate }) {
   const [filter, setFilter] = useState('ALL')
@@ -14,8 +17,9 @@ export default function WorkPage({ onNavigate }) {
   })
 
   return (
-    <div style={{ paddingTop: 'clamp(6rem, 10vw, 8.5rem)', minHeight: '80vh', backgroundColor: 'var(--bg)' }}>
+    <div style={{ paddingTop: 'clamp(6rem, 10vw, 8.5rem)', minHeight: '80vh', backgroundColor: 'transparent' }}>
       <div className="container">
+        <div className="glass-content-stage">
         {/* Breadcrumb / Page Header */}
         <div
           style={{
@@ -153,14 +157,17 @@ export default function WorkPage({ onNavigate }) {
                 }}
                 className="work-page-grid"
               >
-                <div
+                <Tilt3DCard
+                  maxTilt={6}
                   style={{
                     aspectRatio: '16/10',
                     border: '1px solid var(--border)',
-                    borderRadius: 'var(--radius-sm)',
+                    borderRadius: 'var(--radius-card)',
                     overflow: 'hidden',
                     backgroundColor: 'var(--bg-subtle)',
+                    boxShadow: '0 20px 56px rgba(0, 0, 0, 0.24)',
                   }}
+                  data-cursor="3D VIEW"
                 >
                   <img
                     src={project.image}
@@ -168,7 +175,7 @@ export default function WorkPage({ onNavigate }) {
                     loading="lazy"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
-                </div>
+                </Tilt3DCard>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.4rem' }}>
                   <div>
@@ -238,6 +245,7 @@ export default function WorkPage({ onNavigate }) {
               </div>
             </article>
           ))}
+        </div>
         </div>
       </div>
 

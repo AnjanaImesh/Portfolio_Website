@@ -1,5 +1,8 @@
+'use client'
+
 import React, { useState, useEffect } from 'react'
 import { personal, socials } from '../../data/portfolioData.js'
+import { scrollToTarget } from '../../hooks/useSmoothScroll.js'
 
 export default function Footer({ onNavigate }) {
   const currentYear = new Date().getFullYear()
@@ -27,7 +30,7 @@ export default function Footer({ onNavigate }) {
 
   const scrollToTop = (e) => {
     e.preventDefault()
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    scrollToTarget(0, { duration: 1.4 })
   }
 
   return (
@@ -35,14 +38,15 @@ export default function Footer({ onNavigate }) {
       style={{
         paddingTop: 'clamp(2rem, 4vw, 3.5rem)',
         paddingBottom: '2.5rem',
-        backgroundColor: 'var(--bg)',
+        backgroundColor: 'transparent',
       }}
     >
       <div className="container">
         {/* ── Large Soft Section Shell for Closing CTA (Matching Reference) ── */}
-        <div className="section-shell" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+        <div id="contact" className="section-shell" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
           {/* Handshake / Conversation Icon Badge */}
           <div
+            className="footer-badge-icon"
             style={{
               width: '56px',
               height: '56px',
@@ -93,6 +97,8 @@ export default function Footer({ onNavigate }) {
             <a
               href={`mailto:${personal.email}`}
               className="btn-pill"
+              data-magnetic
+              data-cursor="EMAIL"
             >
               <span>Email me</span>
               <span style={{ fontSize: '0.8rem' }}>↗</span>
@@ -102,6 +108,8 @@ export default function Footer({ onNavigate }) {
               type="button"
               onClick={() => onNavigate?.('/contact')}
               className="btn-pill-subtle"
+              data-magnetic
+              data-cursor="INQUIRE"
             >
               <span>Inquiry form</span>
               <span style={{ fontSize: '0.8rem' }}>→</span>
@@ -154,6 +162,7 @@ export default function Footer({ onNavigate }) {
               className="link-text-arrow"
               style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}
               title="Back to top"
+              data-cursor="TOP ↑"
             >
               ↑
             </a>

@@ -3,10 +3,10 @@
    Identity, Engineering Systems, Creative Ventures, Photography & Career
 ─────────────────────────────────────────────────────────────────── */
 
-import heroPhotoOptimized from '../assets/hero-photo-optimized.jpg'
-import heroPhotoWebp from '../assets/hero-photo-optimized.webp'
-import travelbudyImg from '../assets/travelbudy.png'
-import automotiveImg from '../assets/Automotive.jpeg'
+const heroPhotoOptimized = '/images/hero-photo-optimized.jpg'
+const heroPhotoWebp = '/images/hero-photo-optimized.webp'
+const travelbudyImg = '/images/travelbudy.png'
+const automotiveImg = '/images/Automotive.jpeg'
 
 export const personal = {
   name: 'Anjana Imesh',

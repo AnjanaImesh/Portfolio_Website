@@ -1,10 +1,17 @@
+'use client'
+
 import React from 'react'
 import { creativeVentures } from '../../data/portfolioData.js'
+import { useAppNavigation } from '../../context/NavigationContext.jsx'
 
 export default function PhotographyPage({ onNavigate }) {
+  const { navigate } = useAppNavigation()
+  const goTo = onNavigate || navigate
+
   return (
-    <div style={{ paddingTop: 'clamp(6rem, 10vw, 8.5rem)', minHeight: '80vh', backgroundColor: 'var(--bg)' }}>
+    <div style={{ paddingTop: 'clamp(6rem, 10vw, 8.5rem)', minHeight: '80vh', backgroundColor: 'transparent' }}>
       <div className="container">
+        <div className="glass-content-stage">
         {/* Header Bar */}
         <div
           style={{
@@ -169,7 +176,7 @@ export default function PhotographyPage({ onNavigate }) {
                   {venture.isInternal ? (
                     <button
                       type="button"
-                      onClick={() => onNavigate?.(venture.url)}
+                      onClick={() => goTo?.(venture.url)}
                       className="btn-pill"
                     >
                       <span>Explore Moonory Practice</span>
@@ -190,6 +197,7 @@ export default function PhotographyPage({ onNavigate }) {
               </div>
             </article>
           ))}
+        </div>
         </div>
       </div>
 

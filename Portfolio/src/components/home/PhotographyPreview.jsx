@@ -1,6 +1,11 @@
+'use client'
+
 import React from 'react'
+import { useAppNavigation } from '../../context/NavigationContext.jsx'
 
 export default function PhotographyPreview({ onNavigate }) {
+  const { navigate } = useAppNavigation()
+  const goTo = onNavigate || navigate
   const practices = [
     {
       id: 'onex',
@@ -43,6 +48,7 @@ export default function PhotographyPreview({ onNavigate }) {
       }}
     >
       <div className="container">
+        <div className="glass-content-stage">
         {/* Section Shell or Open Section Header */}
         <div
           style={{
@@ -65,7 +71,7 @@ export default function PhotographyPreview({ onNavigate }) {
 
           <button
             type="button"
-            onClick={() => onNavigate?.('/photography')}
+            onClick={() => goTo?.('/photography')}
             className="link-text-arrow"
           >
             <span>Explore visual ventures</span>
@@ -79,6 +85,7 @@ export default function PhotographyPreview({ onNavigate }) {
             <div
               key={p.id}
               className="minimal-practice-row"
+              data-cursor={p.isInternal ? 'EXPLORE' : 'VISIT ↗'}
             >
               <div style={{ maxWidth: '320px' }}>
                 <h3
@@ -122,7 +129,7 @@ export default function PhotographyPreview({ onNavigate }) {
                 {p.isInternal ? (
                   <button
                     type="button"
-                    onClick={() => onNavigate?.(p.url)}
+                    onClick={() => goTo?.(p.url)}
                     className="link-text-arrow"
                   >
                     <span>{p.cta}</span>
@@ -140,6 +147,7 @@ export default function PhotographyPreview({ onNavigate }) {
               </div>
             </div>
           ))}
+        </div>
         </div>
       </div>
     </section>

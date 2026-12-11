@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useState, useRef } from 'react'
 import emailjs from '@emailjs/browser'
 import { personal, socials } from '../../data/portfolioData.js'
@@ -47,10 +49,11 @@ export default function ContactSection() {
         position: 'relative',
         overflow: 'hidden',
         borderTop: '1px solid var(--border)',
-        backgroundColor: 'var(--bg)',
+        backgroundColor: 'transparent',
       }}
     >
       <div className="container">
+        <div className="glass-content-stage">
         {/* Section Header */}
         <div
           style={{
@@ -413,6 +416,7 @@ export default function ContactSection() {
               </div>
             </form>
           </div>
+        </div>
         </div>
       </div>
 
