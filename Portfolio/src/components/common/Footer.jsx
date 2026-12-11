@@ -119,6 +119,7 @@ export default function Footer({ onNavigate }) {
 
         {/* ── Bottom Line: Copyright, Timezone & Socials ── */}
         <div
+          className="footer-bottom-bar"
           style={{
             display: 'flex',
             justifyContent: 'space-between',
@@ -136,12 +137,12 @@ export default function Footer({ onNavigate }) {
             © {currentYear} Anjana Imesh. All rights reserved.
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
+          <div className="footer-meta-cluster" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
               {localTime ? `${localTime} LKT (UTC+5:30)` : 'Sri Lanka'}
             </span>
 
-            <div style={{ display: 'flex', gap: '1.2rem' }}>
+            <div className="footer-socials-list" style={{ display: 'flex', gap: '1.1rem', flexWrap: 'wrap' }}>
               {socials.map((s) => (
                 <a
                   key={s.label}
@@ -162,6 +163,7 @@ export default function Footer({ onNavigate }) {
               className="link-text-arrow"
               style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}
               title="Back to top"
+              aria-label="Back to top"
               data-cursor="TOP ↑"
             >
               ↑

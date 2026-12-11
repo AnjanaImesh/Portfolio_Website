@@ -37,12 +37,17 @@ export function scrollToTarget(target, options = {}) {
 }
 
 /**
- * Initializes Lenis inertial smooth scrolling, binds it to GSAP's ticker & ScrollTrigger,
- * and streams normalized scroll progress & velocity to the 3D Three.js scene.
+ * Initializes Lenis inertial smooth scrolling on fine-pointer desktop devices while
+ * preserving 100% native touch scrolling on mobile/tablet and DevTools touch emulation.
  */
 export function useSmoothScroll() {
   useEffect(() => {
     if (typeof window === 'undefined') return
+
+    // Always clear any stale scroll lock left over from HMR or modal unmount
+    document.body.style.overflow = ''
+    document.documentElement.style.overflow = ''
+    document.documentElement.classList.remove('lenis-stopped')
 
     window.__scrollProgress = 0
     window.__scrollVelocity = 0
@@ -52,53 +57,85 @@ export function useSmoothScroll() {
       window.__scrollProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll))
     }
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) {
-      window.addEventListener('scroll', updateNativeScrollMetrics, { passive: true })
-      updateNativeScrollMetrics()
-      return () => window.removeEventListener('scroll', updateNativeScrollMetrics)
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const mqCoarse = window.matchMedia('(pointer: coarse)')
+
+    let lenis = null
+    let rafCallback = null
+    let refreshTimer = null
+
+    const stopLenis = () => {
+      if (refreshTimer) {
+        clearTimeout(refreshTimer)
+        refreshTimer = null
+      }
+      if (rafCallback) {
+        gsap.ticker.remove(rafCallback)
+        rafCallback = null
+      }
+      if (lenis) {
+        lenis.destroy()
+        if (window.__lenis === lenis) {
+          delete window.__lenis
+        }
+        lenis = null
+      }
+      document.documentElement.classList.remove('lenis', 'lenis-smooth', 'lenis-stopped')
     }
 
-    const lenis = new Lenis({
-      duration: 1.25,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 0.92,
-      touchMultiplier: 1.55,
-      infinite: false,
-    })
+    const setupScrollEngine = () => {
+      stopLenis()
 
-    window.__lenis = lenis
+      if (mqReduced.matches || mqCoarse.matches || window.innerWidth < 980) {
+        window.addEventListener('scroll', updateNativeScrollMetrics, { passive: true })
+        updateNativeScrollMetrics()
+        return
+      }
 
-    const onLenisScroll = (e) => {
-      window.__scrollProgress = typeof e.progress === 'number' ? e.progress : 0
-      window.__scrollVelocity = typeof e.velocity === 'number' ? e.velocity : 0
-      ScrollTrigger.update()
+      window.removeEventListener('scroll', updateNativeScrollMetrics)
+
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        syncTouch: false,
+        wheelMultiplier: 0.92,
+        infinite: false,
+      })
+
+      window.__lenis = lenis
+
+      lenis.on('scroll', (e) => {
+        window.__scrollProgress = typeof e.progress === 'number' ? e.progress : 0
+        window.__scrollVelocity = typeof e.velocity === 'number' ? e.velocity : 0
+        ScrollTrigger.update()
+      })
+
+      rafCallback = (time) => {
+        lenis?.raf(time * 1000)
+      }
+      gsap.ticker.add(rafCallback)
+      gsap.ticker.lagSmoothing(0)
+
+      refreshTimer = setTimeout(() => {
+        updateNativeScrollMetrics()
+        ScrollTrigger.refresh()
+      }, 260)
     }
 
-    lenis.on('scroll', onLenisScroll)
+    setupScrollEngine()
 
-    const rafCallback = (time) => {
-      lenis.raf(time * 1000)
-    }
-    gsap.ticker.add(rafCallback)
-    gsap.ticker.lagSmoothing(0)
-
-    const refreshTimer = setTimeout(() => {
-      updateNativeScrollMetrics()
-      ScrollTrigger.refresh()
-    }, 280)
+    const onMediaChange = () => setupScrollEngine()
+    mqCoarse.addEventListener?.('change', onMediaChange)
+    mqReduced.addEventListener?.('change', onMediaChange)
 
     return () => {
-      clearTimeout(refreshTimer)
-      gsap.ticker.remove(rafCallback)
-      lenis.off('scroll', onLenisScroll)
-      lenis.destroy()
-      if (window.__lenis === lenis) {
-        delete window.__lenis
-      }
+      mqCoarse.removeEventListener?.('change', onMediaChange)
+      mqReduced.removeEventListener?.('change', onMediaChange)
+      window.removeEventListener('scroll', updateNativeScrollMetrics)
+      stopLenis()
     }
   }, [])
 }

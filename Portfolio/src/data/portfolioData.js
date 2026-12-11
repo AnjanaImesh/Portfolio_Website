@@ -5,8 +5,8 @@
 
 const heroPhotoOptimized = '/images/hero-photo-optimized.jpg'
 const heroPhotoWebp = '/images/hero-photo-optimized.webp'
-const travelbudyImg = '/images/travelbudy.png'
-const automotiveImg = '/images/Automotive.jpeg'
+const travelbudyImg = '/images/travelbudy.webp'
+const automotiveImg = '/images/automotive.webp'
 
 export const personal = {
   name: 'Anjana Imesh',

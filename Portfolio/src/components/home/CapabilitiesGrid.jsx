@@ -71,8 +71,8 @@ export default function CapabilitiesGrid() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-            gap: 'clamp(1.25rem, 2.5vw, 1.85rem)',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+            gap: 'clamp(1.1rem, 2.5vw, 1.85rem)',
           }}
           className="capabilities-flat-grid"
         >

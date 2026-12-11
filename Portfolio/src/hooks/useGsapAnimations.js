@@ -121,116 +121,65 @@ export function useGsapAnimations(containerRef, dependencies = [], options = {})
 
         if (introReady) {
           const heroTl = gsap.timeline({
-            defaults: { ease: 'power4.out' },
-            delay: 0.05,
+            defaults: { ease: 'power3.out' },
           })
 
+          // Instant paint for LCP & Speed Index: subtle kinetic slide without hiding hero at opacity 0
           heroTl.fromTo(
             heroShell,
-            { opacity: 0, y: 26, scale: 0.985 },
-            { opacity: 1, y: 0, scale: 1, duration: 0.85 }
+            { y: 14 },
+            { y: 0, duration: 0.65 }
           )
 
           if (avatarWrap) {
             heroTl.fromTo(
               avatarWrap,
-              { scale: 0.78, opacity: 0, y: 12 },
-              { scale: 1, opacity: 1, y: 0, duration: 0.65, ease: 'back.out(1.6)' },
+              { scale: 0.9, y: 8 },
+              { scale: 1, y: 0, duration: 0.5, ease: 'back.out(1.4)' },
               '-=0.55'
-            )
-          }
-
-          if (avatarBadge) {
-            heroTl.fromTo(
-              avatarBadge,
-              { scale: 0.65, opacity: 0, x: -10, rotate: -6 },
-              { scale: 1, opacity: 1, x: 0, rotate: 0, duration: 0.55, ease: 'back.out(2)' },
-              '-=0.4'
             )
           }
 
           if (identityItems.length) {
             heroTl.fromTo(
               identityItems,
-              { y: 14, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.55, stagger: 0.08, ease: 'power3.out' },
-              '-=0.42'
+              { y: 10 },
+              { y: 0, duration: 0.45, stagger: 0.06 },
+              '-=0.45'
             )
           }
 
           if (heroWords.length) {
             heroTl.fromTo(
               heroWords,
-              { yPercent: 118, rotate: 2.2 },
+              { yPercent: 45 },
               {
                 yPercent: 0,
-                rotate: 0,
-                duration: 0.92,
-                stagger: 0.042,
+                duration: 0.65,
+                stagger: 0.028,
                 ease: 'power4.out',
               },
-              '-=0.42'
-            )
-          } else if (headline) {
-            heroTl.fromTo(
-              headline,
-              { opacity: 0, y: 24 },
-              { opacity: 1, y: 0, duration: 0.75 },
-              '-=0.42'
+              '-=0.45'
             )
           }
 
           if (subheadline) {
             heroTl.fromTo(
               subheadline,
-              { opacity: 0, y: 18 },
-              { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' },
-              '-=0.55'
+              { y: 12 },
+              { y: 0, duration: 0.5 },
+              '-=0.45'
             )
           }
 
           if (ctaButtons.length) {
             heroTl.fromTo(
               ctaButtons,
-              { opacity: 0, y: 16, scale: 0.96 },
-              {
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                duration: 0.55,
-                stagger: 0.09,
-                ease: 'power3.out',
-              },
-              '-=0.42'
+              { y: 10 },
+              { y: 0, duration: 0.45, stagger: 0.07 },
+              '-=0.38'
             )
           }
-
-          if (heroVisual) {
-            heroTl.fromTo(
-              heroVisual,
-              { opacity: 0, y: 28, scale: 0.92 },
-              {
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                duration: 0.9,
-                ease: 'power4.out',
-              },
-              '-=0.72'
-            )
-          }
-
-          if (marquee) {
-            heroTl.fromTo(
-              marquee,
-              { opacity: 0, y: 12 },
-              { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' },
-              '-=0.35'
-            )
-          }
-        } else {
-          // Keep hero poised while preloader curtain is visible
-          gsap.set(heroShell, { opacity: 0, y: 26, scale: 0.985 })
         }
 
         // Scroll-scrubbed subtle hero depth recede on desktop

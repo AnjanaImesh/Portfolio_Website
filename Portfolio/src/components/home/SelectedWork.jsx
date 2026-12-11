@@ -161,7 +161,7 @@ export default function SelectedWork({ onNavigate }) {
                   </div>
 
                   <p
-                    className="body-sm"
+                    className="body-sm project-entry-indent"
                     style={{
                       maxWidth: '560px',
                       marginBottom: '0.8rem',
@@ -172,6 +172,7 @@ export default function SelectedWork({ onNavigate }) {
                   </p>
 
                   <div
+                    className="project-entry-indent"
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -302,7 +303,15 @@ export default function SelectedWork({ onNavigate }) {
         }
         @media (max-width: 959px) {
           .work-preview-column {
-            display: none !important;
+            order: -1;
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+          }
+        }
+        @media (max-width: 640px) {
+          .project-entry-indent {
+            margin-left: 0 !important;
           }
         }
       `}</style>

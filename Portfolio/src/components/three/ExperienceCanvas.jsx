@@ -71,7 +71,8 @@ export default function ExperienceCanvas({ theme, route }) {
     <div className="webgl-canvas-stage" aria-hidden="true">
       <WebGLErrorBoundary>
         <Canvas
-          dpr={isMobile ? [1, 1.35] : [1, 1.75]}
+          dpr={[1, 1.5]}
+          style={{ pointerEvents: 'none', touchAction: 'auto' }}
           camera={{ position: [0, 0, 7.2], fov: 42, near: 0.1, far: 45 }}
           gl={{
             antialias: true,
@@ -82,9 +83,7 @@ export default function ExperienceCanvas({ theme, route }) {
           <Suspense fallback={null}>
             <StudioScene
               isDark={isDark}
-              isMobile={isMobile}
               pointerRef={pointerRef}
-              route={route}
             />
           </Suspense>
         </Canvas>

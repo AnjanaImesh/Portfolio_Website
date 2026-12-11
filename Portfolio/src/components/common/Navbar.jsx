@@ -28,6 +28,16 @@ export default function Navbar({ currentRoute, onNavigate, theme, onToggleTheme 
   }, [])
 
   useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 768 && mobileMenuOpen) {
+        setMobileMenuOpen(false)
+      }
+    }
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [mobileMenuOpen])
+
+  useEffect(() => {
     if (mobileMenuOpen) {
       setHidden(false)
       document.body.style.overflow = 'hidden'
@@ -209,8 +219,8 @@ export default function Navbar({ currentRoute, onNavigate, theme, onToggleTheme 
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             title={`Toggle theme`}
             style={{
-              width: '32px',
-              height: '32px',
+              width: '38px',
+              height: '38px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -256,13 +266,13 @@ export default function Navbar({ currentRoute, onNavigate, theme, onToggleTheme 
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
             style={{
-              width: '34px',
-              height: '34px',
+              width: '40px',
+              height: '40px',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
               alignItems: 'center',
-              gap: '4px',
+              gap: '5px',
               border: 'none',
               backgroundColor: 'transparent',
               cursor: 'pointer',
@@ -303,6 +313,7 @@ export default function Navbar({ currentRoute, onNavigate, theme, onToggleTheme 
       <div
         ref={drawerRef}
         className="navbar-mobile-drawer"
+        aria-hidden={!mobileMenuOpen}
         style={{
           position: 'fixed',
           top: '62px',

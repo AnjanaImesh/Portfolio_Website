@@ -3,11 +3,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 
 /**
- * Full-Body Background-Removed Floating 3D Character Companion.
- * Dynamically measures the actual DOM open-stage columns (.hero-open-character-space &
- * .visual-open-character-space) so the character AND Three.js 3D rings stay 100% pixel-aligned
- * on every monitor width — standing right on the open Hero right side and gliding squarely
- * into the open Photography left side when you scroll to Behind the Camera!
+ * Full-Body Background-Removed Floating 3D Character Companion (Desktop >= 980px).
+ * Zero layout thrashing: DOM coordinates are measured ONLY on scroll/resize events
+ * and cached in a ref, so the 60fps rAF loop performs ZERO forced reflows!
  */
 export default function Floating3DCharacter({ activeMode = 'engineering', pathname = '/' }) {
   const stageRef = useRef(null)
@@ -18,7 +16,6 @@ export default function Floating3DCharacter({ activeMode = 'engineering', pathna
 
   const isPhoto = activeMode === 'photography'
 
-  // Trigger a crisp shutter flash moment whenever character switches into Photography mode
   useEffect(() => {
     if (prevModeRef.current !== 'photography' && activeMode === 'photography') {
       const t1 = setTimeout(() => setFlashActive(true), 220)
@@ -35,13 +32,16 @@ export default function Floating3DCharacter({ activeMode = 'engineering', pathna
   useEffect(() => {
     if (typeof window === 'undefined') return
 
+    // Do not run desktop companion rAF loop on mobile/tablet (< 980px) or reduced motion
+    const isDesktop = window.matchMedia('(min-width: 980px)').matches
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) return
+    if (!isDesktop || prefersReducedMotion) return
 
     let rafId = 0
-    let curPxX = window.innerWidth * 0.22 // pixel offset from viewport center
-    let curPxY = 12
-    let curScale = 1
+    let targetState = { x: window.innerWidth * 0.22, y: 12, scale: 1 }
+    let curPxX = targetState.x
+    let curPxY = targetState.y
+    let curScale = targetState.scale
     let curTiltZ = 0
     let walkPhase = 0
     let walkAmp = 0
@@ -49,107 +49,106 @@ export default function Floating3DCharacter({ activeMode = 'engineering', pathna
     let pointerY = 0
     let curMouseX = 0
     let curMouseY = 0
+    let halfWidth = window.innerWidth / 2
+
+    const computeStageTarget = () => {
+      const vw = window.innerWidth
+      const vh = window.innerHeight
+      halfWidth = vw / 2
+      const halfH = vh / 2
+
+      if (pathname !== '/') {
+        targetState = { x: Math.min(460, vw * 0.34), y: 18, scale: 0.86 }
+        return
+      }
+
+      const visualEl = document.getElementById('visual-practice')
+      if (visualEl) {
+        const vr = visualEl.getBoundingClientRect()
+        if (vr.top < vh * 0.65 && vr.bottom > vh * 0.22) {
+          const visualSpace = document.querySelector('.visual-open-character-space')
+          if (visualSpace) {
+            const sr = visualSpace.getBoundingClientRect()
+            if (sr.width > 0) {
+              targetState = {
+                x: sr.left + sr.width / 2 - halfWidth,
+                y: Math.max(-45, Math.min(45, sr.top + sr.height * 0.46 - halfH)),
+                scale: 1.0,
+              }
+              return
+            }
+          }
+          targetState = { x: -Math.min(340, vw * 0.24), y: 12, scale: 1.0 }
+          return
+        }
+      }
+
+      const heroEl = document.getElementById('top')
+      if (heroEl) {
+        const hr = heroEl.getBoundingClientRect()
+        if (hr.bottom > vh * 0.42) {
+          const heroSpace = document.querySelector('.hero-open-character-space')
+          if (heroSpace) {
+            const sr = heroSpace.getBoundingClientRect()
+            if (sr.width > 0) {
+              targetState = {
+                x: sr.left + sr.width / 2 - halfWidth,
+                y: Math.max(-35, Math.min(40, sr.top + sr.height * 0.46 - halfH)),
+                scale: 1.02,
+              }
+              return
+            }
+          }
+          targetState = { x: Math.min(340, vw * 0.24), y: 10, scale: 1.02 }
+          return
+        }
+      }
+
+      const capEl = document.getElementById('capabilities')
+      if (capEl) {
+        const cr = capEl.getBoundingClientRect()
+        if (cr.top < vh * 0.65 && cr.bottom > vh * 0.25) {
+          targetState = { x: -Math.min(460, vw * 0.34), y: 22, scale: 0.84 }
+          return
+        }
+      }
+
+      const workEl = document.getElementById('work')
+      if (workEl) {
+        const wr = workEl.getBoundingClientRect()
+        if (wr.top < vh * 0.65 && wr.bottom > vh * 0.25) {
+          targetState = { x: Math.min(460, vw * 0.34), y: 20, scale: 0.85 }
+          return
+        }
+      }
+
+      const expEl = document.getElementById('experience')
+      if (expEl) {
+        const er = expEl.getBoundingClientRect()
+        if (er.top < vh * 0.65 && er.bottom > vh * 0.28) {
+          targetState = { x: Math.min(450, vw * 0.33), y: 20, scale: 0.86 }
+          return
+        }
+      }
+
+      targetState = { x: Math.min(420, vw * 0.31), y: 16, scale: 0.92 }
+    }
+
+    computeStageTarget()
+    curPxX = targetState.x
+    curPxY = targetState.y
+    curScale = targetState.scale
 
     const onPointerMove = (e) => {
       pointerX = (e.clientX / window.innerWidth) * 2 - 1
       pointerY = (e.clientY / window.innerHeight) * 2 - 1
     }
 
+    window.addEventListener('scroll', computeStageTarget, { passive: true })
+    window.addEventListener('resize', computeStageTarget, { passive: true })
     window.addEventListener('pointermove', onPointerMove, { passive: true })
 
     let lastTime = performance.now()
-
-    /**
-     * Computes exact target (px from center X, px from center Y, scale) from actual live DOM sections.
-     */
-    const getLiveStageTarget = () => {
-      const vw = window.innerWidth
-      const vh = window.innerHeight
-      const halfW = vw / 2
-      const halfH = vh / 2
-
-      if (pathname !== '/') {
-        return { x: Math.min(460, vw * 0.34), y: 18, scale: 0.86 }
-      }
-
-      const heroSpace = document.querySelector('.hero-open-character-space')
-      const visualEl = document.getElementById('visual-practice')
-      const visualSpace = document.querySelector('.visual-open-character-space')
-      const capEl = document.getElementById('capabilities')
-      const workEl = document.getElementById('work')
-      const expEl = document.getElementById('experience')
-      const footerEl = document.getElementById('contact')
-
-      // 1. Visual Practice (Photography) — Lock squarely into the open LEFT stage!
-      if (visualEl) {
-        const vr = visualEl.getBoundingClientRect()
-        if (vr.top < vh * 0.65 && vr.bottom > vh * 0.22) {
-          if (visualSpace) {
-            const sr = visualSpace.getBoundingClientRect()
-            if (sr.width > 0) {
-              const cx = sr.left + sr.width / 2 - halfW
-              const cy = Math.max(-45, Math.min(45, (sr.top + sr.height * 0.46) - halfH))
-              return { x: cx, y: cy, scale: 1.0 }
-            }
-          }
-          return { x: -Math.min(340, vw * 0.24), y: 12, scale: 1.0 }
-        }
-      }
-
-      // 2. Hero — Lock squarely into the open RIGHT stage!
-      const heroEl = document.getElementById('top')
-      if (heroEl) {
-        const hr = heroEl.getBoundingClientRect()
-        if (hr.bottom > vh * 0.42) {
-          if (heroSpace) {
-            const sr = heroSpace.getBoundingClientRect()
-            if (sr.width > 0) {
-              const cx = sr.left + sr.width / 2 - halfW
-              const cy = Math.max(-35, Math.min(40, (sr.top + sr.height * 0.46) - halfH))
-              return { x: cx, y: cy, scale: 1.02 }
-            }
-          }
-          return { x: Math.min(340, vw * 0.24), y: 10, scale: 1.02 }
-        }
-      }
-
-      // 3. Capabilities — Strides gracefully across to the left margin
-      if (capEl) {
-        const cr = capEl.getBoundingClientRect()
-        if (cr.top < vh * 0.65 && cr.bottom > vh * 0.25) {
-          return { x: -Math.min(460, vw * 0.34), y: 22, scale: 0.84 }
-        }
-      }
-
-      // 4. Selected Work — Glides cleanly to the right margin
-      if (workEl) {
-        const wr = workEl.getBoundingClientRect()
-        if (wr.top < vh * 0.65 && wr.bottom > vh * 0.25) {
-          return { x: Math.min(460, vw * 0.34), y: 20, scale: 0.85 }
-        }
-      }
-
-      // 5. Experience Timeline — Subtle right margin balance
-      if (expEl) {
-        const er = expEl.getBoundingClientRect()
-        if (er.top < vh * 0.65 && er.bottom > vh * 0.28) {
-          return { x: Math.min(450, vw * 0.33), y: 20, scale: 0.86 }
-        }
-      }
-
-      // 6. Footer / Closing CTA — Stands cleanly beside closing CTA
-      if (footerEl) {
-        return { x: Math.min(420, vw * 0.31), y: 16, scale: 0.92 }
-      }
-
-      return { x: Math.min(360, vw * 0.26), y: 14, scale: 0.94 }
-    }
-
-    // Initialize immediately at exact Hero column without jump
-    const initial = getLiveStageTarget()
-    curPxX = initial.x
-    curPxY = initial.y
-    curScale = initial.scale
 
     const tick = (now) => {
       const dt = Math.min((now - lastTime) / 1000, 0.05)
@@ -158,22 +157,18 @@ export default function Floating3DCharacter({ activeMode = 'engineering', pathna
 
       const rawVel = window.__scrollVelocity || 0
       const absVel = Math.min(Math.abs(rawVel), 45)
-      const target = getLiveStageTarget()
 
-      // Smooth damped glide interpolation
       const lerpFactor = 1 - Math.exp(-dt * 5.2)
       const prevX = curPxX
-      curPxX += (target.x - curPxX) * lerpFactor
-      curPxY += (target.y - curPxY) * lerpFactor
-      curScale += (target.scale - curScale) * lerpFactor
+      curPxX += (targetState.x - curPxX) * lerpFactor
+      curPxY += (targetState.y - curPxY) * lerpFactor
+      curScale += (targetState.scale - curScale) * lerpFactor
 
-      // Stream normalized screen X (-1..+1) to Three.js DualWorldStageRings so rings lock behind character!
-      window.__characterTargetNDCX = curPxX / Math.max(1, window.innerWidth / 2)
+      window.__characterTargetNDCX = curPxX / Math.max(1, halfWidth)
 
       curMouseX += (pointerX - curMouseX) * (1 - Math.exp(-dt * 6))
       curMouseY += (pointerY - curMouseY) * (1 - Math.exp(-dt * 6))
 
-      // Stride bounce & natural lean-into-travel while crossing sections
       const horizPxSpeed = Math.abs(curPxX - prevX) / Math.max(dt, 0.008)
       const targetAmp = Math.min(1, Math.max(absVel / 14, horizPxSpeed / 520))
       walkAmp += (targetAmp - walkAmp) * (1 - Math.exp(-dt * 7))
@@ -212,6 +207,8 @@ export default function Floating3DCharacter({ activeMode = 'engineering', pathna
 
     return () => {
       cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', computeStageTarget)
+      window.removeEventListener('resize', computeStageTarget)
       window.removeEventListener('pointermove', onPointerMove)
     }
   }, [pathname])
@@ -222,24 +219,23 @@ export default function Floating3DCharacter({ activeMode = 'engineering', pathna
       className={`floating-3d-companion is-${activeMode}`}
       aria-hidden="true"
     >
-      {/* Subtle Ambient Aura Behind Character */}
       <div className="floating-companion-aura" />
 
-      {/* Grounded 3D Studio Shadow & Holographic Floor Ring */}
       <div ref={shadowRef} className="floating-companion-ground">
         <div className="floating-companion-ring" />
         <div className="floating-companion-shadow" />
       </div>
 
-      {/* 3D Perspective Animated Transparent Cutout Figures */}
       <div ref={figureRef} className="floating-companion-figure">
         <picture className={`companion-pose${!isPhoto ? ' is-active' : ''}`}>
           <source srcSet="/images/anjana-3d-code.webp" type="image/webp" />
           <img
             src="/images/anjana-3d-code.png"
-            alt="Anjana Imesh 3D Software Engineer"
+            alt=""
+            width="680"
+            height="906"
             className="companion-cutout-img"
-            loading="eager"
+            decoding="async"
           />
         </picture>
 
@@ -247,13 +243,14 @@ export default function Floating3DCharacter({ activeMode = 'engineering', pathna
           <source srcSet="/images/anjana-3d-photo.webp" type="image/webp" />
           <img
             src="/images/anjana-3d-photo.png"
-            alt="Anjana Imesh 3D Photographer"
+            alt=""
+            width="680"
+            height="906"
             className="companion-cutout-img"
-            loading="eager"
+            decoding="async"
           />
         </picture>
 
-        {/* Crisp Camera Shutter Flash Flare when switching to Photography Pose */}
         {flashActive && <div className="companion-shutter-flare" />}
       </div>
     </div>

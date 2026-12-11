@@ -1,10 +1,89 @@
-/* ── Fixed Full-Viewport 3D WebGL Stage & Foreground Layer ───────── */
-.webgl-canvas-stage {
+/* ── Instant 0ms-TBT GPU-Composited CSS 3D Orbital Backdrop ─────── */
+.css-3d-ambient-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  background:
+    radial-gradient(circle at 74% 38%, rgba(59, 130, 246, 0.14), transparent 44%),
+    radial-gradient(circle at 22% 76%, rgba(255, 90, 54, 0.1), transparent 48%),
+    var(--bg);
+  transition: background 0.6s ease;
+}
+
+.css-3d-ambient-backdrop.is-photography {
+  background:
+    radial-gradient(circle at 28% 44%, rgba(255, 90, 54, 0.16), transparent 46%),
+    radial-gradient(circle at 78% 72%, rgba(245, 158, 11, 0.08), transparent 48%),
+    var(--bg);
+}
+
+.css-3d-orbital-ring {
+  position: absolute;
+  top: 50%;
+  left: 72%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(59, 130, 246, 0.28);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: left 0.8s var(--ease-editorial), border-color 0.5s ease;
+}
+
+.css-3d-ambient-backdrop.is-photography .css-3d-orbital-ring {
+  left: 28%;
+  border-color: rgba(255, 90, 54, 0.34);
+}
+
+.css-ring-outer {
+  width: clamp(280px, 34vw, 480px);
+  height: clamp(280px, 34vw, 480px);
+  margin-left: calc(clamp(280px, 34vw, 480px) / -2);
+  margin-top: calc(clamp(280px, 34vw, 480px) / -2);
+  animation: cssOrbitSpinA 22s linear infinite;
+}
+
+.css-ring-inner {
+  width: clamp(200px, 24vw, 340px);
+  height: clamp(200px, 24vw, 340px);
+  margin-left: calc(clamp(200px, 24vw, 340px) / -2);
+  margin-top: calc(clamp(200px, 24vw, 340px) / -2);
+  border-style: dashed;
+  opacity: 0.65;
+  animation: cssOrbitSpinB 16s linear infinite reverse;
+}
+
+@media (max-width: 819px) {
+  .css-3d-orbital-ring {
+    left: 50% !important;
+    top: 46%;
+  }
+}
+
+@keyframes cssOrbitSpinA {
+  0% { transform: perspective(900px) rotateX(62deg) rotateY(-18deg) rotateZ(0deg); }
+  100% { transform: perspective(900px) rotateX(62deg) rotateY(-18deg) rotateZ(360deg); }
+}
+
+@keyframes cssOrbitSpinB {
+  0% { transform: perspective(900px) rotateX(56deg) rotateY(24deg) rotateZ(0deg); }
+  100% { transform: perspective(900px) rotateX(56deg) rotateY(24deg) rotateZ(360deg); }
+}
+
+/* ── Fixed Full-Viewport 3D WebGL Stage & Foreground Layer ───────── */
+.webgl-canvas-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none !important;
+  touch-action: auto !important;
+  overflow: hidden;
+}
+
+.webgl-canvas-stage > div,
+.webgl-canvas-stage canvas {
+  pointer-events: none !important;
+  touch-action: auto !important;
 }
 
 .webgl-readability-vignette {
@@ -41,6 +120,7 @@
   position: relative;
   z-index: 2;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 /* ── Open 3D Hero Stage (Lets the Live 3D Sculpture Shine Behind) ── */
@@ -457,13 +537,91 @@
 }
 
 .hero-open-character-space {
-  display: none;
+  display: flex;
+  flex-direction: column;
   position: relative;
-  min-height: 440px;
-  align-items: flex-end;
+  min-height: 290px;
+  align-items: center;
   justify-content: center;
-  padding-bottom: 0.75rem;
+  gap: 0.6rem;
+  padding-bottom: 0.25rem;
+}
+
+.mobile-3d-character-box {
+  position: relative;
+  width: clamp(210px, 56vw, 290px);
+  height: clamp(270px, 72vw, 375px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.mobile-stage-ring {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  border-radius: 50%;
   pointer-events: none;
+  z-index: 0;
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.mobile-stage-ring-a {
+  width: 96%;
+  aspect-ratio: 1 / 1;
+  margin-left: -48%;
+  margin-top: -48%;
+  border: 1.5px solid rgba(59, 130, 246, 0.52);
+  box-shadow: 0 0 26px rgba(59, 130, 246, 0.22);
+  animation: cssOrbitSpinA 18s linear infinite;
+}
+
+.mobile-stage-ring-b {
+  width: 78%;
+  aspect-ratio: 1 / 1;
+  margin-left: -39%;
+  margin-top: -39%;
+  border: 1px dashed rgba(148, 163, 184, 0.45);
+  animation: cssOrbitSpinB 13s linear infinite reverse;
+}
+
+.mobile-3d-character-box.is-photography .mobile-stage-ring-a {
+  border-color: rgba(255, 90, 54, 0.68);
+  box-shadow: 0 0 28px rgba(255, 90, 54, 0.28);
+}
+
+.mobile-3d-character-box.is-photography .mobile-stage-ring-b {
+  border-color: rgba(255, 160, 110, 0.5);
+}
+
+.mobile-3d-character-box.is-engineering .floating-companion-aura {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.52), transparent 68%);
+}
+
+.mobile-3d-character-box.is-photography .floating-companion-aura {
+  background: radial-gradient(circle, rgba(255, 90, 54, 0.58), transparent 68%);
+}
+
+.mobile-3d-character-box.is-photography .floating-companion-ring {
+  border-color: rgba(255, 90, 54, 0.55);
+  box-shadow: 0 0 24px rgba(255, 90, 54, 0.32);
+}
+
+.mobile-3d-character-poses {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  animation: characterFloat 5.2s ease-in-out infinite;
+}
+
+.tab-label-short {
+  display: none;
 }
 
 .hero-3d-hint-pill {
@@ -489,7 +647,13 @@
     gap: clamp(2.25rem, 4vw, 4rem);
   }
   .hero-open-character-space {
-    display: flex;
+    min-height: 440px;
+    justify-content: flex-end;
+    padding-bottom: 0.75rem;
+    pointer-events: none;
+  }
+  .mobile-3d-character-box {
+    display: none;
   }
 }
 
@@ -497,17 +661,19 @@
 .visual-open-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 1.75rem;
   align-items: stretch;
 }
 
 .visual-open-character-space {
-  display: none;
+  display: flex;
+  flex-direction: column;
   position: relative;
-  min-height: 440px;
-  align-items: flex-end;
+  min-height: 350px;
+  align-items: center;
   justify-content: center;
-  padding-bottom: 0.75rem;
+  gap: 0.75rem;
+  padding-bottom: 0.25rem;
   pointer-events: none;
 }
 
@@ -517,7 +683,151 @@
     gap: clamp(2.25rem, 4vw, 4rem);
   }
   .visual-open-character-space {
-    display: flex;
+    min-height: 440px;
+    justify-content: flex-end;
+    padding-bottom: 0.75rem;
+  }
+}
+
+/* ── Comprehensive Mobile & Tablet Responsive Refinements ────────── */
+@media (max-width: 979px) {
+  .hero-3d-stage {
+    min-height: auto;
+    padding-top: clamp(4.75rem, 10vw, 6rem);
+    padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .hero-open-layout {
+    gap: 1.25rem;
+  }
+  .hero-open-character-space {
+    order: -1;
+  }
+  .hero-split-headline {
+    max-width: 100%;
+  }
+  .hero-split-sub {
+    max-width: 100%;
+  }
+  .portfolio-foreground {
+    overflow-x: clip;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-open-copy-card,
+  .glass-content-stage {
+    padding: 1.4rem 1.1rem;
+    border-radius: var(--radius-shell-sm);
+  }
+
+  .hero-author-row {
+    margin-bottom: 1rem;
+    gap: 0.65rem;
+  }
+
+  .hero-mini-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .discipline-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    padding: 0.25rem;
+    margin-bottom: 1.15rem;
+    flex-wrap: nowrap;
+  }
+
+  .tab-label-full {
+    display: none;
+  }
+
+  .tab-label-short {
+    display: inline;
+  }
+
+  .discipline-tab {
+    width: 100%;
+    justify-content: center;
+    padding: 0.5rem 0.5rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    min-height: 38px;
+    white-space: nowrap;
+  }
+
+  .hero-split-headline {
+    font-size: clamp(1.85rem, 8.2vw, 2.5rem);
+    line-height: 1.07;
+    margin-bottom: 1rem;
+  }
+
+  .hero-split-sub {
+    font-size: 0.94rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-cta-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+
+  .hero-cta-row .btn-pill,
+  .hero-cta-row .btn-pill-subtle {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.8rem 1.2rem;
+  }
+
+  .hero-marquee-wrapper {
+    margin-top: 1.75rem;
+    padding-top: 1.35rem;
+  }
+
+  .hero-3d-hint-pill {
+    font-size: 0.58rem;
+    padding: 0.3rem 0.72rem;
+  }
+
+  .btn-pill,
+  .btn-pill-subtle {
+    min-height: 42px;
+  }
+
+  .project-list-entry:hover,
+  .minimal-practice-row:hover,
+  .timeline-flat-row:hover {
+    padding-left: 0;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 0.95rem !important;
+  }
+
+  .footer-meta-cluster {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.85rem !important;
+  }
+
+  .preloader-inner {
+    padding: 2rem 1.25rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .discipline-tab {
+    font-size: 0.6rem;
+    padding: 0.45rem 0.45rem;
+    gap: 0.3rem;
+  }
+  .hero-split-headline {
+    font-size: 1.72rem;
   }
 }
 

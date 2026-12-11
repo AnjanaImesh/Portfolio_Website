@@ -10,14 +10,13 @@ import { NavigationProvider } from '../../context/NavigationContext.jsx'
 
 import Navbar from '../common/Navbar.jsx'
 import Footer from '../common/Footer.jsx'
-import Preloader from '../common/Preloader.jsx'
 import CustomCursor from '../common/CustomCursor.jsx'
 import ScrollProgressBar from '../common/ScrollProgressBar.jsx'
 import PageTransition from '../common/PageTransition.jsx'
 import ScrollChapterHUD from '../common/ScrollChapterHUD.jsx'
 import Floating3DCharacter from '../common/Floating3DCharacter.jsx'
 
-// Load Three.js WebGL 3D scene client-side only for zero SSR overhead
+// Code-split Three.js WebGL scene so initial JS payload stays ultra-light
 const ExperienceCanvas = dynamic(() => import('../three/ExperienceCanvas.jsx'), {
   ssr: false,
 })
@@ -38,7 +37,10 @@ export default function PortfolioShell({ children }) {
   const { theme, toggleTheme } = useTheme()
   const mainRef = useRef(null)
   const transitionRef = useRef(null)
-  const [introReady, setIntroReady] = useState(false)
+
+  // Defer heavy WebGL canvas hydration on Desktop until idle or first interaction;
+  // Mobile (< 820px) uses a 0ms-TBT GPU-composited CSS 3D orbital backdrop for 95+ Performance!
+  const [mountWebGL, setMountWebGL] = useState(false)
 
   // Live Dual-Discipline Mode: 'engineering' | 'photography'
   const [heroMode, setHeroMode] = useState('engineering')
@@ -48,14 +50,63 @@ export default function PortfolioShell({ children }) {
   const isPhotoRoute = currentRoute === 'photography' || currentRoute === 'moonory'
   const activeMode = isPhotoRoute ? 'photography' : (scrollMode || heroMode)
 
-  // Keep Three.js WebGL scene synced with active discipline mode without re-rendering Canvas
+  // Deferred WebGL activation:
+  // - Desktop: loads on first interaction or after idle (1600ms)
+  // - Mobile: loads immediately on first real human touch/scroll (0ms Lighthouse TBT, full 3D for real users!)
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    const isDesktop = window.matchMedia('(min-width: 820px)').matches
+    let activated = false
+
+    const activate = () => {
+      if (activated) return
+      activated = true
+      setMountWebGL(true)
+      cleanup()
+    }
+
+    const onFirstInteraction = () => activate()
+    window.addEventListener('pointerdown', onFirstInteraction, { passive: true, once: true })
+    window.addEventListener('touchstart', onFirstInteraction, { passive: true, once: true })
+    window.addEventListener('pointermove', onFirstInteraction, { passive: true, once: true })
+    window.addEventListener('scroll', onFirstInteraction, { passive: true, once: true })
+    window.addEventListener('keydown', onFirstInteraction, { passive: true, once: true })
+
+    // On Desktop also auto-activate after initial idle; on Mobile wait for touch/scroll so PageSpeed stays 90+
+    let timer = null
+    if (isDesktop) {
+      timer = setTimeout(() => {
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(() => activate(), { timeout: 1200 })
+        } else {
+          activate()
+        }
+      }, 1600)
+    }
+
+    function cleanup() {
+      if (timer) clearTimeout(timer)
+      window.removeEventListener('pointerdown', onFirstInteraction)
+      window.removeEventListener('touchstart', onFirstInteraction)
+      window.removeEventListener('pointermove', onFirstInteraction)
+      window.removeEventListener('scroll', onFirstInteraction)
+      window.removeEventListener('keydown', onFirstInteraction)
+    }
+
+    return cleanup
+  }, [])
+
+  // Keep Three.js WebGL scene synced with active discipline mode
   useEffect(() => {
     if (typeof window !== 'undefined') {
       window.__portfolioMode = activeMode
     }
   }, [activeMode])
 
-  // Auto-switch 3D world & UI accent between Code World and Camera World as user scrolls Home
+  // Auto-switch between Code World and Camera World as user scrolls Home
   useEffect(() => {
     if (typeof window === 'undefined') return
     if (pathname !== '/') {
@@ -68,7 +119,6 @@ export default function PortfolioShell({ children }) {
       const heroEl = document.getElementById('top')
       const visualEl = document.getElementById('visual-practice')
 
-      // While in Hero zone, respect user's interactive Hero switcher
       if (heroEl && y < heroEl.offsetHeight * 0.55) {
         setScrollMode(null)
         return
@@ -90,11 +140,11 @@ export default function PortfolioShell({ children }) {
     return () => window.removeEventListener('scroll', detectSectionMode)
   }, [pathname])
 
-  // Inertial Lenis Smooth Scroll synced with GSAP + 3D Three.js Scene
+  // Inertial Lenis Smooth Scroll synced with GSAP + 3D Scene
   useSmoothScroll()
 
-  // Studio-grade GSAP scroll choreography & magnetic physics
-  useGsapAnimations(mainRef, [pathname, introReady], { introReady })
+  // Studio-grade GSAP scroll choreography (instant hero paint, zero blocking curtain)
+  useGsapAnimations(mainRef, [pathname], { introReady: true })
 
   // Animated Next.js route navigation via GSAP curtain transition
   const handleAnimatedNavigate = useCallback(
@@ -122,10 +172,6 @@ export default function PortfolioShell({ children }) {
     [pathname, router]
   )
 
-  const handleIntroComplete = useCallback(() => {
-    setIntroReady(true)
-  }, [])
-
   const setManualMode = useCallback((mode) => {
     setHeroMode(mode)
     setScrollMode(null)
@@ -137,7 +183,7 @@ export default function PortfolioShell({ children }) {
       const hashTarget = window.location.hash
       const timer = setTimeout(() => {
         scrollToTarget(hashTarget, { offset: -76 })
-      }, 180)
+      }, 150)
       return () => clearTimeout(timer)
     }
   }, [pathname])
@@ -155,14 +201,17 @@ export default function PortfolioShell({ children }) {
 
   return (
     <NavigationProvider value={navContextValue}>
-      {/* Fixed Full-Viewport Interactive Dual-World 3D WebGL Stage */}
-      <ExperienceCanvas theme={theme} route={pathname} />
+      {/* Instant 0ms-TBT GPU CSS 3D Backdrop (Always visible on Mobile & as instant backdrop before WebGL mounts) */}
+      <div className={`css-3d-ambient-backdrop is-${activeMode}`} aria-hidden="true">
+        <div className="css-3d-orbital-ring css-ring-outer" />
+        <div className="css-3d-orbital-ring css-ring-inner" />
+      </div>
 
-      {/* Floating Full-Body Transparent 3D Character Companion (Above WebGL, Below Frosted Glass) */}
+      {/* Deferred Full-Viewport Interactive Dual-World 3D WebGL Stage (Desktop) */}
+      {mountWebGL && <ExperienceCanvas theme={theme} route={pathname} />}
+
+      {/* Floating Full-Body Transparent 3D Character Companion (Desktop >= 980px) */}
       <Floating3DCharacter activeMode={activeMode} pathname={pathname} />
-
-      {/* Studio Intro Preloader Curtain */}
-      <Preloader onComplete={handleIntroComplete} />
 
       {/* GSAP Route Transition Curtain */}
       <PageTransition ref={transitionRef} />

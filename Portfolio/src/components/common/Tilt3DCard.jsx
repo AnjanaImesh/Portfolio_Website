@@ -18,6 +18,7 @@ export default function Tilt3DCard({
 
   const handleMouseMove = (e) => {
     if (!cardRef.current) return
+    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) return
     const rect = cardRef.current.getBoundingClientRect()
     const px = (e.clientX - rect.left) / rect.width
     const py = (e.clientY - rect.top) / rect.height

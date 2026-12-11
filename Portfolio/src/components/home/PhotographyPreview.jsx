@@ -54,8 +54,32 @@ export default function PhotographyPreview({ onNavigate }) {
       <div className="container">
         {/* Asymmetric Open Stage: Left Open Space for Live 3D Photographer Character + Right Glass Card */}
         <div className="visual-open-layout">
-          <div className="visual-open-character-space" aria-hidden="true">
-            <div className="hero-3d-hint-pill">
+          <div className="visual-open-character-space">
+            {/* Inline Mobile/Tablet Transparent 3D Photographer Character with Orbital Aperture Rings */}
+            <div className="mobile-3d-character-box is-photography" aria-hidden="true">
+              <div className="floating-companion-aura" />
+              <div className="mobile-stage-ring mobile-stage-ring-a" />
+              <div className="mobile-stage-ring mobile-stage-ring-b" />
+              <div className="floating-companion-ground">
+                <div className="floating-companion-ring" />
+                <div className="floating-companion-shadow" />
+              </div>
+              <div className="mobile-3d-character-poses">
+                <picture className="companion-pose is-active">
+                  <source srcSet="/images/anjana-3d-photo.webp" type="image/webp" />
+                  <img
+                    src="/images/anjana-3d-photo.png"
+                    alt="Anjana Imesh 3D Photographer"
+                    width="680"
+                    height="906"
+                    className="companion-cutout-img"
+                    loading="lazy"
+                  />
+                </picture>
+              </div>
+            </div>
+
+            <div className="hero-3d-hint-pill" aria-hidden="true">
               <span className="character-hud-dot is-photography" />
               <span>3D CAMERA MODE • f/1.4 • AUTO SHUTTER</span>
             </div>

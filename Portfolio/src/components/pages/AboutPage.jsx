@@ -150,7 +150,7 @@ export default function AboutPage({ onNavigate }) {
           </div>
 
           {/* Candid Arch Crop Connected by Subtle SVG Arc */}
-          <div style={{ display: 'flex', justifyContent: 'center', position: 'relative' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', position: 'relative', overflow: 'hidden', padding: '12px' }}>
             <div
               className="arch-frame"
               style={{

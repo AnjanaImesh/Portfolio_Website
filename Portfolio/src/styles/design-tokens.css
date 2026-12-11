@@ -9,8 +9,8 @@
   --surface-elevated: rgba(255, 255, 255, 0.94);
 
   --ink: #111114;
-  --ink-secondary: #4e5058;
-  --ink-muted: #767882;
+  --ink-secondary: #43454d;
+  --ink-muted: #585a64;
 
   --border: rgba(17, 17, 20, 0.1);
   --border-subtle: rgba(17, 17, 20, 0.05);
@@ -60,8 +60,8 @@
   --surface-elevated: rgba(30, 32, 42, 0.85);
 
   --ink: #f6f6f9;
-  --ink-secondary: #a4a8b6;
-  --ink-muted: #767b8c;
+  --ink-secondary: #b4b8c6;
+  --ink-muted: #9398aa;
 
   --border: rgba(255, 255, 255, 0.1);
   --border-subtle: rgba(255, 255, 255, 0.05);
@@ -96,7 +96,6 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
   position: relative;
   transition: background-color var(--duration-base) var(--ease-editorial), color var(--duration-base) var(--ease-editorial);
 }
