@@ -165,7 +165,7 @@ export default function SelectedWork({ onNavigate }) {
                       marginLeft: '2rem',
                     }}
                   >
-                    {project.subtitle} — {project.decisions}
+                    {project.subtitle} - {project.decisions}
                   </p>
 
                   <div

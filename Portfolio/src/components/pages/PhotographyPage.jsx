@@ -59,7 +59,7 @@ export default function PhotographyPage({ onNavigate }) {
               fontWeight: 350,
             }}
           >
-            My photography practice is organized into dedicated creative enterprises—each
+            My photography practice is organized into dedicated creative enterprises - each
             focusing on a distinct visual domain. Visit each official destination below to explore
             their complete, high-resolution visual archives and booking availability.
           </p>
@@ -171,7 +171,7 @@ export default function PhotographyPage({ onNavigate }) {
                   </ul>
                 </div>
 
-                {/* Direct Action Link — Minimal Pill CTA */}
+                {/* Direct Action Link - Minimal Pill CTA */}
                 <div>
                   {venture.isInternal ? (
                     <button

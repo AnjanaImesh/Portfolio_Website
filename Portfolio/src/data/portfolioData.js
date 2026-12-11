@@ -39,7 +39,7 @@ export const engineeringProjects = [
     title: 'Waste Wise',
     subtitle: 'Municipal Solid Waste Logistics & Route Management Platform',
     role: 'Full Stack Engineer',
-    period: '2024 — 2025',
+    period: '2024 - 2025',
     category: 'Full-Stack Engineering',
     problem:
       'Municipal solid-waste collection in developing urban centers relies on fragmented schedules and unmonitored bin capacities, resulting in fuel waste, delayed pickups, and citizen frustration.',
@@ -284,7 +284,7 @@ export const moonoryGallery = [
 
 export const careerTimeline = [
   {
-    period: '2026 — PRESENT',
+    period: '2026 - PRESENT',
     role: 'Associate Software Engineer',
     context: 'Enterprise Software Engineering',
     location: 'Sri Lanka',
@@ -292,7 +292,7 @@ export const careerTimeline = [
       'Engineering robust full-stack web applications, RESTful micro-architectures, and high-performance frontend interfaces. Leading backend feature implementation in Spring Boot and Node.js with strict adherence to clean code and test-driven reliability.',
   },
   {
-    period: 'DEC 2025 — JUL 2026',
+    period: 'DEC 2025 - JUL 2026',
     role: 'Software Engineering Intern',
     context: 'Product Development & Full-Stack Systems',
     location: 'Sri Lanka',
@@ -300,7 +300,7 @@ export const careerTimeline = [
       'Engineered production React frontend modules, implemented and documented REST API endpoints in Java/Spring Boot, designed normalized relational database schemas, and actively contributed to agile sprints and code reviews.',
   },
   {
-    period: '2023 — 2026',
+    period: '2023 - 2026',
     role: 'Degree (BSc Hons in Information Technology)',
     context: 'Software Engineering Specialization',
     location: 'Sri Lanka',

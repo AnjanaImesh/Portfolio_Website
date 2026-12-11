@@ -195,7 +195,7 @@ export default function MoonoryPage({ onNavigate }) {
           </div>
         </div>
 
-        {/* Inquire Action Strip — Open Layout */}
+        {/* Inquire Action Strip - Open Layout */}
         <div
           style={{
             marginTop: 'clamp(4rem, 7vw, 6.5rem)',

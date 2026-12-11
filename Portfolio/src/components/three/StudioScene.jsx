@@ -156,7 +156,7 @@ function OpticalCoreSculpture({ isDark, isMobile, pointerRef, route }) {
       ringSpread = 0.35 + p * 0.55
       scaleBoost = 0.78
     } else if (p < 0.18) {
-      // Act 1: Hero — Majestic optical centerpiece framing the glass hero
+      // Act 1: Hero - Majestic optical centerpiece framing the glass hero
       const t = p / 0.18
       targetX = THREE.MathUtils.lerp(isMobile ? 0 : 0.15, isMobile ? 0 : -viewport.width * 0.32, t * t)
       targetY = THREE.MathUtils.lerp(0.14, -0.05, t)
@@ -164,7 +164,7 @@ function OpticalCoreSculpture({ isDark, isMobile, pointerRef, route }) {
       ringSpread = THREE.MathUtils.lerp(0.05, 0.78, t)
       scaleBoost = THREE.MathUtils.lerp(1.02, 0.84, t)
     } else if (p < 0.45) {
-      // Act 2: Capabilities — Exploded architectural aperture gliding across margins
+      // Act 2: Capabilities - Exploded architectural aperture gliding across margins
       const t = (p - 0.18) / 0.27
       targetX = isMobile ? 0 : THREE.MathUtils.lerp(-viewport.width * 0.32, viewport.width * 0.34, t)
       targetY = THREE.MathUtils.lerp(-0.05, 0.18, t)
@@ -172,7 +172,7 @@ function OpticalCoreSculpture({ isDark, isMobile, pointerRef, route }) {
       ringSpread = THREE.MathUtils.lerp(0.78, 1.2, Math.sin(t * Math.PI))
       scaleBoost = 0.82
     } else if (p < 0.74) {
-      // Act 3: Selected Work & Visual Practice — Peripheral framing so text stays crystal clear
+      // Act 3: Selected Work & Visual Practice - Peripheral framing so text stays crystal clear
       const t = (p - 0.45) / 0.29
       targetX = isMobile ? 0 : THREE.MathUtils.lerp(viewport.width * 0.34, -viewport.width * 0.33, t)
       targetY = THREE.MathUtils.lerp(0.18, -0.14, t)
@@ -180,7 +180,7 @@ function OpticalCoreSculpture({ isDark, isMobile, pointerRef, route }) {
       ringSpread = THREE.MathUtils.lerp(0.75, 0.28, t)
       scaleBoost = 0.82
     } else {
-      // Act 4 & 5: Career & Closing CTA — Gently returns behind the frosted CTA shell
+      // Act 4 & 5: Career & Closing CTA - Gently returns behind the frosted CTA shell
       const t = (p - 0.74) / 0.26
       targetX = isMobile ? 0 : THREE.MathUtils.lerp(-viewport.width * 0.33, 0, t)
       targetY = THREE.MathUtils.lerp(-0.14, 0.06, t)

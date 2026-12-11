@@ -107,7 +107,7 @@ export default function DualPractice({ onNavigate }) {
             I build resilient full-stack systems and document real human stories.
             Software engineering brings mathematical structure, clean architecture, and operational rigor.
             Photography brings visual empathy, compositional discipline, and sensitivity to light.
-            These are not opposing paths—they are two facets of one cohesive creative standard.
+            These are not opposing paths - they are two facets of one cohesive creative standard.
           </p>
         </div>
 

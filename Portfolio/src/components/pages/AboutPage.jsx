@@ -123,7 +123,7 @@ export default function AboutPage({ onNavigate }) {
               <p className="body-text" style={{ margin: 0 }}>
                 Parallel to software, I lead three visual practices: <strong>Onex Media</strong> (commercial visual production),
                 <strong>GradPortraits LK</strong> (academic convocation portraiture), and <strong>Moonory</strong> (intimate lifestyle
-                and documentary wedding photography). In photography, as in code, excellence comes from patience with subtle details—light,
+                and documentary wedding photography). In photography, as in code, excellence comes from patience with subtle details - light,
                 composition, and genuine human connection.
               </p>
             </div>
@@ -194,7 +194,7 @@ export default function AboutPage({ onNavigate }) {
             <span className="section-title" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.2rem)' }}>
               CHRONOLOGY & MILESTONES
             </span>
-            <span className="section-meta-right">2023 — PRESENT</span>
+            <span className="section-meta-right">2023 - PRESENT</span>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column' }}>

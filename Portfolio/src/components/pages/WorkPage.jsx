@@ -43,7 +43,7 @@ export default function WorkPage({ onNavigate }) {
           <span className="meta-tag">{engineeringProjects.length} DOCUMENTED PROJECTS</span>
         </div>
 
-        {/* Filter Bar — Soft Minimal Pill Filters */}
+        {/* Filter Bar - Soft Minimal Pill Filters */}
         <div
           style={{
             display: 'flex',

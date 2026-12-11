@@ -373,7 +373,7 @@ export default function ContactSection() {
                 />
               </div>
 
-              {/* Submit Trigger — Minimal Pill CTA */}
+              {/* Submit Trigger - Minimal Pill CTA */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', marginTop: '0.8rem' }}>
                 <button
                   type="submit"

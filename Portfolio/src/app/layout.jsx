@@ -38,22 +38,22 @@ const newsreader = Newsreader({
 export const metadata = {
   metadataBase: new URL('https://anjanai.site'),
   title: {
-    default: 'Anjana Imesh — Software Engineer × Visual Creative',
+    default: 'Anjana Imesh - Software Engineer × Visual Creative',
     template: '%s | Anjana Imesh',
   },
   description:
-    'Interactive 3D portfolio of Anjana Imesh — Associate Software Engineer and Photographer based in Sri Lanka. Engineering resilient systems and framing human stories.',
+    'Interactive 3D portfolio of Anjana Imesh - Associate Software Engineer and Photographer based in Sri Lanka. Engineering resilient systems and framing human stories.',
   authors: [{ name: 'Anjana Imesh' }],
   openGraph: {
     type: 'website',
     url: 'https://anjanai.site',
-    title: 'Anjana Imesh — Associate Software Engineer × Photographer',
+    title: 'Anjana Imesh - Associate Software Engineer × Photographer',
     description: 'I build systems. I frame stories. Interactive 3D engineering & visual portfolio.',
     siteName: 'Anjana Imesh',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Anjana Imesh — Associate Software Engineer × Photographer',
+    title: 'Anjana Imesh - Associate Software Engineer × Photographer',
     description: 'I build systems. I frame stories. Engineering architecture & visual storytelling.',
   },
   icons: {

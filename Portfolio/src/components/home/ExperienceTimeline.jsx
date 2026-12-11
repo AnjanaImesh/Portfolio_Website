@@ -5,7 +5,7 @@ import React from 'react'
 export default function ExperienceTimeline({ onNavigate }) {
   const timeline = [
     {
-      period: '2026 — Present',
+      period: '2026 - Present',
       role: 'Associate Software Engineer',
       context: 'Enterprise Software Engineering',
       description:
@@ -13,7 +13,7 @@ export default function ExperienceTimeline({ onNavigate }) {
       isCurrent: true,
     },
     {
-      period: 'Dec 2025 — July 2026',
+      period: 'Dec 2025 - July 2026',
       role: 'Software Engineering Intern',
       context: 'Product Development & Full-Stack Systems',
       description:
@@ -21,7 +21,7 @@ export default function ExperienceTimeline({ onNavigate }) {
       isCurrent: false,
     },
     {
-      period: '2023 — 2026',
+      period: '2023 - 2026',
       role: 'BSc (Hons) in Information Technology',
       context: 'Software Engineering Specialization',
       description:
@@ -60,7 +60,7 @@ export default function ExperienceTimeline({ onNavigate }) {
             </h2>
           </div>
 
-          <span className="meta-tag">2023 — PRESENT</span>
+          <span className="meta-tag">2023 - PRESENT</span>
         </div>
 
         {/* ── Flat Timeline Rows (No Cards, No Colorful Icons) ── */}
